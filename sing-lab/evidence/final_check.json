@@ -1,0 +1,105 @@
+{
+ "id": {
+  "every_word": "Bintang kecil di langit malam, terangi aku hingga fajar datang.",
+  "sung_or_spoken": "sung",
+  "human_score": 1,
+  "issues": [
+   "The audio sounds like a synthesized, robotic voice rather than a real human singer."
+  ]
+ },
+ "ja": {
+  "every_word": [
+   "hey",
+   "o",
+   "zora",
+   "no",
+   "chi",
+   "sa",
+   "na",
+   "ho",
+   "shi",
+   "yo",
+   "a",
+   "sa",
+   "ga",
+   "ku",
+   "ru",
+   "ma",
+   "de",
+   "te",
+   "ra",
+   "shi",
+   "te",
+   "o",
+   "ku",
+   "re"
+  ],
+  "sung_or_spoken": "sung",
+  "human_score": 2,
+  "issues": [
+   "synthetic-sounding vocals"
+  ]
+ },
+ "ko": {
+  "every_word": "밤하늘을 작은 별아 아침이 올 때까지 나를 비춰줘",
+  "sung_or_spoken": "sung",
+  "human_score": "10",
+  "issues": []
+ },
+ "br": {
+  "every_word": "estrelinha lá no céu brilha para mim até o amanhecer",
+  "sung_or_spoken": "sung",
+  "human_score": 8,
+  "issues": ""
+ },
+ "fr": {
+  "every_word": "petite étoile dans la nuit, brille pour moi jusqu'au matin.",
+  "sung_or_spoken": "sung",
+  "human_score": 8,
+  "issues": ""
+ },
+ "in": {
+  "every_word": [
+   "na",
+   "hai",
+   "tare",
+   "raat",
+   "ke",
+   "aasman",
+   "mein",
+   "bhor",
+   "hone",
+   "tak",
+   "mere",
+   "liye",
+   "jagmagana"
+  ],
+  "sung_or_spoken": [
+   "sung"
+  ],
+  "human_score": [
+   "10"
+  ],
+  "issues": [
+   ""
+  ]
+ },
+ "mx": {
+  "every_word": "estrella en la noche brilla para mí hasta el amanecer",
+  "sung_or_spoken": "sung",
+  "human_score": 1,
+  "issues": [
+   "the voice sounds very robotic",
+   "the pitch and tone are unnatural"
+  ]
+ },
+ "ng": {
+  "every_word": "small star way day phone night sky shine for me till morning come",
+  "sung_or_spoken": "sung",
+  "human_score": 2,
+  "issues": [
+   "synthetic voice",
+   "robotic pitch shifts"
+  ]
+ }
+}

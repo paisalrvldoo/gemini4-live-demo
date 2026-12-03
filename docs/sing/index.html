@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One star, eight countries: Gemini 4 Live sings</title>
+<meta name="description" content="Same two lines, sung by gemini-4-live in eight languages with different regional styles. Honest notes included. Bring your own free key to make it sing your lyrics.">
+<style>
+  :root{--bg:#0b0d12;--card:#141823;--line:#242b3a;--text:#e9edf5;--mut:#8b95a8;--acc:#7aa2ff;--acc2:#5eead4;--bad:#ff6b6b;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 600px at 10% -10%,#1b2b52 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#3a1a40 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:26px 18px 70px}
+  h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+  h2{font-size:18px;margin:30px 0 10px}
+  .sub{color:var(--mut);margin:0 0 18px}
+  a{color:var(--acc)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .honest{border-color:#5a4a1a;background:#1a170d}
+  .honest b{color:var(--warn)}
+  .honest ul{margin:6px 0 0 18px;padding:0;color:#d7d2bd}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .flag{font-size:30px;line-height:1}
+  .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .hd b{font-size:16px}.hd small{display:block;color:var(--mut);font-size:12px}
+  .l1,.l2{font-size:17px}
+  .gloss{color:var(--mut);font-size:12.5px;margin:4px 0 8px}
+  .card.on{border-color:var(--acc2);box-shadow:0 0 0 2px rgba(94,234,212,.2)}
+  audio{width:100%;height:34px}
+  button{font:inherit;color:var(--text)}
+  .go{background:var(--acc);border:0;color:#0b1020;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+  .sec{background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+  input[type=password],input[type=text],select,textarea{width:100%;background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;color:var(--text)}
+  label{font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:170px}
+  .note{font-size:12.5px;color:var(--mut);margin-top:8px}
+  code{background:#0e121b;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+  #err{color:var(--bad);font-size:13px;margin-top:8px}
+  img.ev{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 8px"><a href="../">&larr; Gemini 4 Live demos</a></p>
+  <h1>One star, eight countries</h1>
+  <p class="sub">The same two lines, sung by <code>gemini-4-live</code> in eight languages, each with a regional style in the prompt (ballad, bossa nova, chanson, bolero, Afro-pop...). All voices below are AI-generated.</p>
+
+  <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button class="go" id="medley">&#9654; Play the medley</button>
+    <span class="note" style="margin:0" id="mstat">8 takes, about 2 minutes</span>
+  </div>
+
+  <div class="grid" id="grid" style="margin-top:12px"></div>
+
+  <h2>Does it really sing?</h2>
+  <div class="card honest">
+    <b>Honest notes from testing</b>
+    <ul>
+      <li>Google's docs describe Gemini 4 Live as a conversational speech model. They don't promise singing. I tested it anyway.</li>
+      <li>Asked to speak, the pitch glides like normal speech. Asked to sing, it steps between held notes (chart below). So yes, it makes a sung line, with a melody it invents on every take.</li>
+      <li>It is not reliable. Some takes were spoken, some recited the prompt, some ran on for a minute, and Algieba did not sing at all in my one try. These are the best takes out of many.</li>
+      <li>Tuning is loose and the melody changes every run. It sounds like an AI voice singing, not a person. Treat it as a fun experiment, not a record.</li>
+      <li>Lyrics are my own short lines. The audio got light EQ, compression and reverb, nothing else. No real singer is imitated.</li>
+    </ul>
+  </div>
+  <div style="margin-top:12px"><img class="ev" src="pitch-evidence.png" alt="Pitch contour: speaking glides, singing steps between notes"></div>
+
+  <h2>Make it sing your lyrics</h2>
+  <div class="card">
+    <label for="key">Gemini API key (free tier works) &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">get one in AI Studio</a></label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="stays in your browser, goes only to Google">
+    <div class="row">
+      <div><label for="voice">Voice</label><select id="voice"><option>Aoede</option><option>Vindemiatrix</option><option>Leda</option><option>Charon</option></select></div>
+      <div style="flex:2"><label for="style">Style</label><input id="style" type="text" value="warm, intimate Indonesian pop ballad, soft vibrato"></div>
+    </div>
+    <label for="lyr">Lyrics (keep it short, use your own words)</label>
+    <textarea id="lyr" rows="3">Bintang kecil di langit malam,
+terangi aku hingga fajar datang.</textarea>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="go" id="sing">Sing it</button><span class="note" id="st" style="margin:0"></span></div>
+    <div class="note" id="tr"></div><div id="err"></div>
+    <div class="note">Sometimes the model speaks instead of singing; just run it again. Free-tier input and output may be used by Google to improve its products, so keep lyrics non-private.</div>
+  </div>
+  <p class="note">Built with the Live API over WebSocket in one HTML file. Source and test evidence are in the repo (<code>sing-lab/</code>).</p>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SONGS = [
+ {id:"id",flag:"\u{1F1EE}\u{1F1E9}",c:"Indonesia",style:"Indonesian pop ballad",voice:"Aoede",l:["Bintang kecil di langit malam,","terangi aku hingga fajar datang."],g:"Little star in the night sky, light me up until dawn comes."},
+ {id:"ja",flag:"\u{1F1EF}\u{1F1F5}",c:"Japan",style:"Japanese ballad",voice:"Aoede",l:["夜空の小さな星よ、","朝がくるまで 照らしておくれ。"],g:"Little star of the night sky, shine on me until morning comes."},
+ {id:"ko",flag:"\u{1F1F0}\u{1F1F7}",c:"South Korea",style:"Korean ballad",voice:"Aoede",l:["밤하늘 작은 별아,","아침이 올 때까지 나를 비춰 줘."],g:"Little star in the night sky, light me up until morning comes."},
+ {id:"br",flag:"\u{1F1E7}\u{1F1F7}",c:"Brazil",style:"Bossa nova",voice:"Vindemiatrix",l:["Estrelinha lá no céu,","brilha pra mim até o amanhecer."],g:"Little star up in the sky, shine for me until sunrise."},
+ {id:"fr",flag:"\u{1F1EB}\u{1F1F7}",c:"France",style:"Chanson française",voice:"Vindemiatrix",l:["Petite étoile dans la nuit,","brille pour moi jusqu'au matin."],g:"Little star in the night, shine for me until morning."},
+ {id:"in",flag:"\u{1F1EE}\u{1F1F3}",c:"India",style:"Hindi film-song melody",voice:"Aoede",l:["नन्हे तारे, रात के आसमान में,","भोर होने तक मेरे लिए जगमगाना।"],g:"Little star in the night sky, sparkle for me until dawn."},
+ {id:"mx",flag:"\u{1F1F2}\u{1F1FD}",c:"Mexico",style:"Bolero",voice:"Vindemiatrix",l:["Estrellita en la noche,","brilla para mí hasta el amanecer."],g:"Little star in the night, shine for me until sunrise."},
+ {id:"ng",flag:"\u{1F1F3}\u{1F1EC}",c:"Nigeria",style:"Afro-pop / highlife, Pidgin",voice:"Vindemiatrix",l:["Small star wey dey for night sky,","shine for me till morning come."],g:"Small star in the night sky, shine for me till morning comes."}
+];
+const cards = {}, auds = {};
+SONGS.forEach(s => {
+  const d = document.createElement("div"); d.className = "card";
+  d.innerHTML = '<div class="hd"><span class="flag"></span><div><b></b><small></small></div></div><div class="l1"></div><div class="l2"></div><div class="gloss"></div><audio controls preload="none"></audio>';
+  d.querySelector(".flag").textContent = s.flag; d.querySelector("b").textContent = s.c; d.querySelector("small").textContent = s.style + " \u00b7 voice " + s.voice;
+  d.querySelector(".l1").textContent = s.l[0]; d.querySelector(".l2").textContent = s.l[1]; d.querySelector(".gloss").textContent = s.g;
+  const a = d.querySelector("audio"); a.src = "audio/" + s.id + ".mp3"; auds[s.id] = a; cards[s.id] = d; $("grid").appendChild(d);
+  a.onplay = () => { Object.values(auds).forEach(o => { if (o !== a) o.pause(); }); Object.values(cards).forEach(c => c.classList.remove("on")); d.classList.add("on"); };
+});
+let med = false;
+$("medley").onclick = () => {
+  if (med) { med = false; Object.values(auds).forEach(a => a.pause()); $("medley").textContent = "\u25B6 Play the medley"; return; }
+  med = true; $("medley").textContent = "\u25A0 Stop"; let i = 0;
+  const next = () => { if (!med) return; if (i >= SONGS.length) { med = false; $("medley").textContent = "\u25B6 Play the medley"; $("mstat").textContent = "done"; return; }
+    const s = SONGS[i++]; $("mstat").textContent = s.flag + " " + s.c; const a = auds[s.id]; a.currentTime = 0; a.onended = next; a.play().catch(() => { med = false; }); };
+  next();
+};
+
+// ---- live singing with your own key (client side)
+$("key").value = sessionStorage.getItem("g4k") || localStorage.getItem("g4k") || "";
+let actx = null, playHead = 0;
+$("sing").onclick = async () => {
+  $("err").textContent = ""; $("tr").textContent = "";
+  const key = $("key").value.trim(), lyr = $("lyr").value.trim(), style = $("style").value.trim() || "warm pop ballad";
+  if (!key) return $("err").textContent = "Paste a Gemini API key first.";
+  if (!lyr) return $("err").textContent = "Type some lyrics.";
+  sessionStorage.setItem("g4k", key);
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)(); await actx.resume(); playHead = 0;
+  $("sing").disabled = true; $("st").textContent = "connecting\u2026";
+  const sys = "You are a professional vocalist. Singing style: " + style + ". When the user sends lyrics, sing exactly those words, once, in their own language, with a clear melody and held notes, moving up and down in pitch like a real song. Never speak, never repeat these instructions, never add words.";
+  const ws = new WebSocket("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + encodeURIComponent(key));
+  let got = false, tr = "";
+  const done = () => { $("sing").disabled = false; try { ws.close(); } catch (e) {} };
+  ws.onopen = () => ws.send(JSON.stringify({setup: {model: "models/gemini-4-live", generationConfig: {responseModalities: ["AUDIO"], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: $("voice").value}}}}, systemInstruction: {parts: [{text: sys}]}, outputAudioTranscription: {}}}));
+  ws.onmessage = async ev => {
+    let t = ev.data; if (t instanceof Blob) t = await t.text(); const m = JSON.parse(t);
+    if (m.setupComplete !== undefined) { $("st").textContent = "singing\u2026"; ws.send(JSON.stringify({realtimeInput: {text: "Sing this now, gentle melody, long held notes:\n\n" + lyr}})); return; }
+    const sc = m.serverContent; if (!sc) return;
+    if (sc.outputTranscription && sc.outputTranscription.text) { tr += sc.outputTranscription.text; $("tr").textContent = "transcript: " + tr; }
+    for (const p of (sc.modelTurn && sc.modelTurn.parts || [])) if (p.inlineData && p.inlineData.data) {
+      got = true; const bin = atob(p.inlineData.data), n = bin.length >> 1, buf = actx.createBuffer(1, n, 24000), ch = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) ch[i] = ((bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16) / 32768;
+      const s = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination); const st = Math.max(actx.currentTime + 0.03, playHead); s.start(st); playHead = st + buf.duration; }
+    if (sc.turnComplete) { $("st").textContent = "done"; setTimeout(done, 300); }
+  };
+  ws.onclose = e => { if (!got) { $("err").textContent = e.reason || "Closed (code " + e.code + "). Check your key or quota."; $("st").textContent = ""; } $("sing").disabled = false; };
+  setTimeout(() => { if (!$("sing").disabled) { $("st").textContent = "stopped after 60 s"; done(); } }, 60000);
+};
+</script>
+</body>
+</html>

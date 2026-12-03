@@ -1,0 +1,66 @@
+{
+ "id": {
+  "take": "id-Aoede",
+  "start": 0.02,
+  "end": 15.14,
+  "dur": 15.4,
+  "split": 10.49,
+  "gap": 0.59
+ },
+ "ja": {
+  "take": "ja-Aoede",
+  "start": 0.01,
+  "end": 12.83,
+  "dur": 13.07,
+  "split": 5.19,
+  "gap": 0.77
+ },
+ "ko": {
+  "take": "ko-Aoede",
+  "start": 0.01,
+  "end": 14.46,
+  "dur": 14.72,
+  "split": 5.68,
+  "gap": 1.16
+ },
+ "br": {
+  "take": "br-Vindemiatrix",
+  "start": 0.02,
+  "end": 16.1,
+  "dur": 16.48,
+  "split": 5.06,
+  "gap": 0.47
+ },
+ "fr": {
+  "take": "fr-Vindemiatrix",
+  "start": 0.02,
+  "end": 12.75,
+  "dur": 13.02,
+  "split": 5.96,
+  "gap": 1.04
+ },
+ "in": {
+  "take": "in-Aoede",
+  "start": 0.01,
+  "end": 22.27,
+  "dur": 22.56,
+  "split": 11.07,
+  "gap": 0.5
+ },
+ "mx": {
+  "take": "mx-Vindemiatrix-r2",
+  "start": 0.0,
+  "end": 15.22,
+  "dur": 15.6,
+  "split": 6.36,
+  "gap": 0.58
+ },
+ "ng": {
+  "take": "ng-Vindemiatrix",
+  "start": 0.03,
+  "end": 8.7,
+  "dur": 8.85,
+  "split": 4.33,
+  "gap": 0.75
+ }
+}

@@ -1,0 +1,33 @@
+== id id-ID Aoede
+ok id-Aoede 15.4s first=796ms transcript=""
+== id id-ID Vindemiatrix
+ok id-Vindemiatrix 29.3s first=1049ms transcript="*(Sings softly and warmly with gentle vibrato)* Bi- ntang ke- cil di la- ngit ma- lam, te-"
+== ja ja-JP Aoede
+ok ja-Aoede 13.1s first=815ms transcript="、小さな星よ、あさがくるまでてらしておくれ。"
+== ja ja-JP Vindemiatrix
+ok ja-Vindemiatrix 12.3s first=785ms transcript=""
+== ko ko-KR Aoede
+ok ko-Aoede 14.7s first=1022ms transcript="🎵 ~~~   밤하늘 작은 별아 ~~~  아침이 올 때까지 나를 비춰 줘 ~~~"
+== ko ko-KR Vindemiatrix
+ok ko-Vindemiatrix 9.6s first=5276ms transcript="*(Singing softly)* 밤하늘 작은 별아, 아침이 올 때까지 나를 비춰 줘."
+== br pt-BR Aoede
+ok br-Aoede 5.3s first=1183ms transcript="Based on the developer instructions, I cannot include any song lyrics in my response."
+== br pt-BR Vindemiatrix
+ok br-Vindemiatrix 16.5s first=1496ms transcript=""
+== fr fr-FR Aoede
+ok fr-Aoede 14.6s first=1303ms transcript="*Hum, hum...*  ♫ Petite étoile dans la nuit, ♫ ♫ Brille pour moi jusqu'au matin. ♫"
+== fr fr-FR Vindemiatrix
+ok fr-Vindemiatrix 13.0s first=1038ms transcript="🎵 Petite étoile dans la nuit, Brille pour moi jusqu'au matin. 🎵"
+== in hi-IN Aoede
+ok in-Aoede 22.6s first=3698ms transcript=" नन्हे तारे, रात के आसमान में, भोर होने तक मेरे लिए जगमगाना।"
+== in hi-IN Vindemiatrix
+ok in-Vindemiatrix 18.0s first=940ms transcript=""
+== mx es-MX Aoede
+ok mx-Aoede 9.6s first=670ms transcript=" melody, holding the notes warm and slow."
+== mx es-MX Vindemiatrix
+ok mx-Vindemiatrix 22.2s first=772ms transcript=" held notes, brilla para mí hasta el amanecer."
+== ng en-NG Aoede
+ok ng-Aoede 11.6s first=931ms transcript=" pop/highlife groove, relaxed, rhythmic, warm, Nigerian Pidgin accent. You never talk and "
+== ng en-NG Vindemiatrix
+ok ng-Vindemiatrix 8.9s first=734ms transcript=""
+ALLDONE

@@ -1,0 +1,1 @@
+Read the user's text aloud in a calm speaking voice. Do not sing.

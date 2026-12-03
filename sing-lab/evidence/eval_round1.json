@@ -1,0 +1,297 @@
+{
+ "br-Aoede": {
+  "metrics": {
+   "dur_s": 5.3,
+   "voiced_pct": 65.0,
+   "plateau_pct_of_voiced": 34.0,
+   "median_note_len_ms": 145.0,
+   "pitch_range_semitones": 19.5,
+   "n_notes": 8,
+   "tuning_dev_semitones": 0.18
+  },
+  "judge": {
+   "error": 503,
+   "msg": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  }
+ },
+ "br-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 16.5,
+   "voiced_pct": 87.0,
+   "plateau_pct_of_voiced": 80.0,
+   "median_note_len_ms": 320.0,
+   "pitch_range_semitones": 15.2,
+   "n_notes": 23,
+   "tuning_dev_semitones": 0.2
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 10,
+   "timbre_notes": "soft, gentle, female vocal",
+   "artifacts": "none",
+   "lyrics_heard": "Estrelinha lá no céu brilha pra mim até o amanhecer"
+  }
+ },
+ "fr-Aoede": {
+  "metrics": {
+   "dur_s": 14.6,
+   "voiced_pct": 87.0,
+   "plateau_pct_of_voiced": 84.0,
+   "median_note_len_ms": 320.0,
+   "pitch_range_semitones": 19.7,
+   "n_notes": 28,
+   "tuning_dev_semitones": 0.22
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 4,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "warm and soothing",
+   "artifacts": "none",
+   "lyrics_heard": "Petite étoile dans la nuit brille pour moi jusqu'au matin"
+  }
+ },
+ "fr-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 13.0,
+   "voiced_pct": 80.0,
+   "plateau_pct_of_voiced": 73.0,
+   "median_note_len_ms": 240.0,
+   "pitch_range_semitones": 11.1,
+   "n_notes": 21,
+   "tuning_dev_semitones": 0.19
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 8,
+   "timbre_notes": "soft, gentle",
+   "artifacts": "minor room reverb",
+   "lyrics_heard": "Petite étoile dans la nuit, brille pour moi jusqu'au matin."
+  }
+ },
+ "id-Aoede": {
+  "metrics": {
+   "dur_s": 15.4,
+   "voiced_pct": 87.0,
+   "plateau_pct_of_voiced": 84.0,
+   "median_note_len_ms": 320.0,
+   "pitch_range_semitones": 25.2,
+   "n_notes": 29,
+   "tuning_dev_semitones": 0.21
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "soft and gentle female voice",
+   "artifacts": "none",
+   "lyrics_heard": "bintang kecil di langit malam terangi aku hingga fajar datang"
+  }
+ },
+ "id-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 29.3,
+   "voiced_pct": 86.0,
+   "plateau_pct_of_voiced": 83.0,
+   "median_note_len_ms": 290.0,
+   "pitch_range_semitones": 12.5,
+   "n_notes": 57,
+   "tuning_dev_semitones": 0.23
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 6,
+   "timbre_notes": "Warm and breathy, slight vibrato.",
+   "artifacts": "Minor pitch warbles, potential pitch correction artifacts.",
+   "lyrics_heard": "Bintang kecil di langit malam, terangi aku hingga fajar datang. Terangi aku hingga fajar datang."
+  }
+ },
+ "in-Aoede": {
+  "metrics": {
+   "dur_s": 22.6,
+   "voiced_pct": 93.0,
+   "plateau_pct_of_voiced": 85.0,
+   "median_note_len_ms": 295.0,
+   "pitch_range_semitones": 12.5,
+   "n_notes": 36,
+   "tuning_dev_semitones": 0.17
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "breathy, soft, child-like",
+   "artifacts": "slight room reverb",
+   "lyrics_heard": "nanhe taare raat ke aasmaan mein bhor hone tak mere liye jagmagana"
+  }
+ },
+ "in-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 18.0,
+   "voiced_pct": 85.0,
+   "plateau_pct_of_voiced": 82.0,
+   "median_note_len_ms": 340.0,
+   "pitch_range_semitones": 6.9,
+   "n_notes": 28,
+   "tuning_dev_semitones": 0.19
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "warm, gentle, and breathy",
+   "artifacts": "slight vocal wobble on high notes",
+   "lyrics_heard": "नन्हे तारे, रात के आसमान में, भोर होने तक मेरे लिए जगमगाना"
+  }
+ },
+ "ja-Aoede": {
+  "metrics": {
+   "dur_s": 13.1,
+   "voiced_pct": 90.0,
+   "plateau_pct_of_voiced": 86.0,
+   "median_note_len_ms": 250.0,
+   "pitch_range_semitones": 24.3,
+   "n_notes": 29,
+   "tuning_dev_semitones": 0.17
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 8,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "clear and gentle female vocal",
+   "artifacts": "none",
+   "lyrics_heard": "夜空の小さな星よ、朝がくるまで 照らしておくれ。"
+  }
+ },
+ "ja-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 12.3,
+   "voiced_pct": 87.0,
+   "plateau_pct_of_voiced": 83.0,
+   "median_note_len_ms": 280.0,
+   "pitch_range_semitones": 14.5,
+   "n_notes": 30,
+   "tuning_dev_semitones": 0.23
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 8,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "clear, soft, gentle female voice",
+   "artifacts": "slight reverb",
+   "lyrics_heard": "夜空の小さな星よ、朝がくるまで照らしておくれ。"
+  }
+ },
+ "ko-Aoede": {
+  "metrics": {
+   "dur_s": 14.7,
+   "voiced_pct": 90.0,
+   "plateau_pct_of_voiced": 81.0,
+   "median_note_len_ms": 440.0,
+   "pitch_range_semitones": 22.0,
+   "n_notes": 21,
+   "tuning_dev_semitones": 0.17
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 8,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "soft and gentle",
+   "artifacts": "none",
+   "lyrics_heard": "밤하늘 작은 별않 아침이 올 때까지 남을 비춰중"
+  }
+ },
+ "ko-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 9.6,
+   "voiced_pct": 54.0,
+   "plateau_pct_of_voiced": 41.0,
+   "median_note_len_ms": 140.0,
+   "pitch_range_semitones": 11.5,
+   "n_notes": 12,
+   "tuning_dev_semitones": 0.17
+  },
+  "judge": {
+   "raw": "{\"sung_or_spoken\": \"sung\", \"melodic_pitch_changes\": 7, \"sounds_human_vs_synthetic\": 9, \"timbre_notes\": \"warm, soft, soothing\", \"artifacts\": \"slight breath sounds between phrases\", \"lyrics_heard\": \"\\ubc24\\ud558\\ub298 \\uc791\\uc740 \\ubcc4\\uc54a, \\uc544\\uce68\\uc774 \\uc62c \\ub54c\\uae4c\\uc9c0 \\ub0a0\\ub97c"
+  }
+ },
+ "mx-Aoede": {
+  "metrics": {
+   "dur_s": 9.6,
+   "voiced_pct": 85.0,
+   "plateau_pct_of_voiced": 81.0,
+   "median_note_len_ms": 270.0,
+   "pitch_range_semitones": 22.9,
+   "n_notes": 21,
+   "tuning_dev_semitones": 0.24
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 6,
+   "timbre_notes": "warm, youthful",
+   "artifacts": "slight vocal tuning artifact",
+   "lyrics_heard": "Estrellita en la noche, brilla para mí hasta el amanecer."
+  }
+ },
+ "mx-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 22.2,
+   "voiced_pct": 85.0,
+   "plateau_pct_of_voiced": 78.0,
+   "median_note_len_ms": 325.0,
+   "pitch_range_semitones": 3.5,
+   "n_notes": 26,
+   "tuning_dev_semitones": 0.23
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 7,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "warm, operatic soprano, slight vibrato",
+   "artifacts": "none",
+   "lyrics_heard": "Estrellita en la noche, brilla para mí hasta el amanecer."
+  }
+ },
+ "ng-Aoede": {
+  "metrics": {
+   "dur_s": 11.6,
+   "voiced_pct": 80.0,
+   "plateau_pct_of_voiced": 62.0,
+   "median_note_len_ms": 180.0,
+   "pitch_range_semitones": 22.9,
+   "n_notes": 29,
+   "tuning_dev_semitones": 0.22
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 4,
+   "sounds_human_vs_synthetic": 3,
+   "timbre_notes": "flat and somewhat synthetic",
+   "artifacts": "mild digital artifacts and auto-tune effect",
+   "lyrics_heard": "Small star wey dey for night sky, shine for me till morning come. Small star wey dey for night sky, shine for me till morning come."
+  }
+ },
+ "ng-Vindemiatrix": {
+  "metrics": {
+   "dur_s": 8.9,
+   "voiced_pct": 77.0,
+   "plateau_pct_of_voiced": 76.0,
+   "median_note_len_ms": 315.0,
+   "pitch_range_semitones": 18.5,
+   "n_notes": 14,
+   "tuning_dev_semitones": 0.22
+  },
+  "judge": {
+   "sung_or_spoken": "sung",
+   "melodic_pitch_changes": 8,
+   "sounds_human_vs_synthetic": 9,
+   "timbre_notes": "warm and smooth voice",
+   "artifacts": "none",
+   "lyrics_heard": "Small star wey dey for night sky, shine for me till morning come."
+  }
+ }
+}

@@ -15,6 +15,21 @@ A sentence is read aloud by `gemini-4-live`, then passes through a chain of `gem
 
 Real runs are in `test/evidence/telephone-run*.json` with recorded audio per hop, plus `assets/telephone-run3.png/.mp4/.gif`. `test/evidence/telephone-run4.json` is a run that hit the free-tier quota right after three back-to-back runs. Translators also stream near-silent frames while idle, so the page only counts frames with real energy as speech.
 
+## Experiment: one star, eight countries (`docs/sing/`)
+
+`gemini-4-live` sings the same two original lines in eight languages (Indonesia, Japan, South Korea, Brazil, France, India, Mexico, Nigeria), each with a regional style described in the prompt (genre and phrasing only, no singer names, no voice imitation). Live: <https://paisalrvldoo.github.io/gemini4-live-demo/sing/>
+
+What the testing showed (details in `sing-lab/`):
+
+- Google's docs describe Gemini 4 Live as conversational speech and don't promise singing. Prompted to sing, it does produce stepped, held pitches (see `docs/sing/pitch-evidence.png`: speaking glides, singing steps). It invents a new melody each take.
+- It is unreliable. Of 36 takes, many were spoken, recited the prompt, ran for a minute, or truncated. The page uses the best takes. Voices used: Aoede and Vindemiatrix. Algieba did not sing in one try.
+- Other free-tier models tried: `gemini-3.1-flash-tts-preview` held one pitch for the whole take (about 1 semitone range, a drone, not a melody). `gemini-3.8-flash-tts` with a singing tag was mostly speech-like. `gemini-2.5-pro-preview-tts` returned 429 on this key. Lyria 3.5 (made for songs with vocals) is listed as not available on the free tier, so I did not use it.
+- Quality is honestly "AI voice singing". Tuning is loose. An AI listener (`gemini-3.5-flash-lite`) scored the same takes anywhere from 1 to 10 for "human", so I don't trust it. No human has rated them.
+- Light polish only: high-pass, small EQ, compression, short reverb, loudness normalisation (`ffmpeg`, see `sing-lab/`). No backing track.
+- The vocals are AI-generated. Label them as AI when sharing.
+
+Scripts: `sing-lab/live.mjs` (take generator), `metrics.py` (pitch plateau check), `judge.py`/`final_check.py` (AI listener), `make_video.mjs` (caption frames). Medley video: `assets/sing-medley.mp4`.
+
 ## Run it
 
 ```bash

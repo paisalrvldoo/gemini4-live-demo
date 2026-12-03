@@ -1,0 +1,10 @@
+[
+ {"id":"id","country":"Indonesia","flag":"🇮🇩","lang":"id-ID","style":"warm, intimate Indonesian pop ballad, soft vibrato, gentle ornamentation on held notes","lines":["Bintang kecil di langit malam,","terangi aku hingga fajar datang."]},
+ {"id":"ja","country":"Japan","flag":"🇯🇵","lang":"ja-JP","style":"tender Japanese ballad (J-pop and showa-kayo feel), clear delicate tone, light breathiness","lines":["夜空の小さな星よ、","朝がくるまで 照らしておくれ。"]},
+ {"id":"ko","country":"South Korea","flag":"🇰🇷","lang":"ko-KR","style":"emotional Korean ballad, soft start that lifts on the second line, controlled vibrato","lines":["밤하늘 작은 별아,","아침이 올 때까지 나를 비춰 줘."]},
+ {"id":"br","country":"Brazil","flag":"🇧🇷","lang":"pt-BR","style":"bossa nova, relaxed and hushed, slightly behind the beat, warm close-mic feel","lines":["Estrelinha lá no céu,","brilha pra mim até o amanhecer."]},
+ {"id":"fr","country":"France","flag":"🇫🇷","lang":"fr-FR","style":"chanson française, intimate, airy, understated and expressive","lines":["Petite étoile dans la nuit,","brille pour moi jusqu'au matin."]},
+ {"id":"in","country":"India","flag":"🇮🇳","lang":"hi-IN","style":"soulful Hindi film-song melody, expressive ornaments (gamak) on long notes, warm and sweet","lines":["नन्हे तारे, रात के आसमान में,","भोर होने तक मेरे लिए जगमगाना।"]},
+ {"id":"mx","country":"Mexico","flag":"🇲🇽","lang":"es-MX","style":"romantic Mexican bolero, heartfelt, slow, slight vibrato, warm","lines":["Estrellita en la noche,","brilla para mí hasta el amanecer."]},
+ {"id":"ng","country":"Nigeria","flag":"🇳🇬","lang":"en-NG","style":"smooth Nigerian Afro-pop and highlife groove, relaxed, rhythmic, warm, Nigerian Pidgin accent","lines":["Small star wey dey for night sky,","shine for me till morning come."]}
+]
