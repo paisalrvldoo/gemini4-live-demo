@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini 4 Live demo: talk, or interpret Indonesian to English</title>
+<meta name="description" content="Single-file browser demo for gemini-4-live and gemini-4-live-translate. Bring your own free AI Studio key. Nothing is stored on a server.">
+<style>
+  :root{--bg:#0b0d12;--card:#141823;--line:#242b3a;--text:#e9edf5;--mut:#8b95a8;--acc:#7aa2ff;--acc2:#5eead4;--bad:#ff6b6b;--ok:#4ade80}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#17203a 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--mut);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
+  input,select,textarea,button{font:inherit;color:var(--text)}
+  input[type=password],input[type=text],select{background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+  input[type=password]{flex:1;min-width:220px}
+  a{color:var(--acc)}
+  .tabs{display:flex;gap:6px;margin:18px 0 12px}
+  .tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mut)}
+  .tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#0b1020;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .pane{min-height:210px;max-height:340px;overflow:auto}
+  .pane h3{margin:0 0 8px;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+  .line{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#0e121b;white-space:pre-wrap;word-break:break-word}
+  .line.me{border-left:3px solid var(--acc)}
+  .line.ai{border-left:3px solid var(--acc2)}
+  .line.live{opacity:.75}
+  .empty{color:var(--mut);font-size:13px}
+  .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:#0b1020;font-size:26px;cursor:pointer;box-shadow:0 0 0 0 rgba(122,162,255,.5)}
+  .mic.on{background:var(--bad);animation:pulse 1.6s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 16px rgba(255,107,107,0)}100%{box-shadow:0 0 0 0 rgba(255,107,107,0)}}
+  .pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+  .pill.ok{color:var(--ok);border-color:#1f5b36}
+  .pill.err{color:var(--bad);border-color:#6b2a2a}
+  .lat{margin-left:auto;text-align:right}
+  .lat b{font-size:30px;letter-spacing:-.02em;color:var(--acc2)}
+  .lat small{display:block;color:var(--mut);font-size:12px}
+  .hist{font-size:12px;color:var(--mut)}
+  textarea{width:100%;background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:9px 11px;resize:vertical}
+  button.sec{background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+  button.sec:disabled{opacity:.4;cursor:not-allowed}
+  .note{font-size:12.5px;color:var(--mut);margin-top:14px}
+  .hide{display:none!important}
+  code{background:#0e121b;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gemini 4 Live, in one HTML file</h1>
+  <p class="sub">Speak Indonesian, hear English back, or just talk to the model. Runs entirely in your browser with <b>your own</b> Google AI Studio key.</p>
+
+  <div class="card">
+    <div class="row">
+      <div style="flex:1;min-width:240px">
+        <label for="key">Gemini API key (free tier works) &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">get one in AI Studio</a></label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="paste your key, it never leaves your browser except to Google">
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <label style="display:flex;gap:6px;align-items:center;margin:0;font-size:13px;color:var(--text)"><input id="remember" type="checkbox"> remember on this device</label>
+      </div>
+    </div>
+    <div class="note">Free-tier input and output are used by Google to improve its products (per the official pricing page), so don't say anything private. Use headphones to avoid echo.</div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-interp" aria-selected="true">Interpreter &middot; gemini-4-live-translate</button>
+    <button class="tab" role="tab" id="tab-chat" aria-selected="false">Voice chat &middot; gemini-4-live</button>
+  </div>
+
+  <div class="card">
+    <div class="row" id="opts-interp">
+      <div><label for="target">Translate into</label>
+        <select id="target">
+          <option value="en" selected>English (en)</option>
+          <option value="id">Indonesian (id)</option>
+          <option value="ja">Japanese (ja)</option>
+          <option value="ko">Korean (ko)</option>
+          <option value="es">Spanish (es)</option>
+          <option value="fr">French (fr)</option>
+          <option value="de">German (de)</option>
+          <option value="zh-Hans">Chinese, Simplified (zh-Hans)</option>
+          <option value="ar">Arabic (ar)</option>
+          <option value="hi">Hindi (hi)</option>
+        </select></div>
+      <div class="hist" style="flex:1;min-width:220px">Streams your mic in 100 ms chunks and plays the translation as you talk. Source language is detected automatically, so speak Indonesian.</div>
+    </div>
+    <div class="row hide" id="opts-chat">
+      <div><label for="voice">Voice</label>
+        <select id="voice"><option>Kore</option><option>Puck</option><option>Charon</option><option>Fenrir</option><option>Aoede</option></select></div>
+      <div style="flex:1;min-width:220px"><label for="sys">System instruction</label>
+        <input id="sys" type="text" value="You are a friendly assistant. Reply briefly in the language the user speaks."></div>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+      <div class="card pane"><h3 id="h-left">You (transcript)</h3><div id="left"><div class="empty">Waiting for your voice.</div></div></div>
+      <div class="card pane"><h3 id="h-right">Gemini (transcript)</h3><div id="right"><div class="empty">The reply shows up here while it speaks.</div></div></div>
+    </div>
+
+    <div id="textbox" class="hide" style="margin-top:12px">
+      <label for="txt">Or type a message (start the mic first to open the session; text in, voice out)</label>
+      <div class="row"><textarea id="txt" rows="2" placeholder="Say hi in Indonesian"></textarea><button class="sec" id="send" disabled>Send</button></div>
+    </div>
+
+    <div class="controls">
+      <button class="mic" id="mic" title="Start / stop">&#127908;</button>
+      <span class="pill" id="status">idle</span>
+      <div class="lat"><b id="latnum">&ndash;</b> <span style="color:var(--mut)">s</span><small id="latlabel">time to first audio, measured in your browser</small><small id="lathist"></small></div>
+    </div>
+    <div class="note" id="err" style="color:var(--bad)"></div>
+  </div>
+
+  <p class="note">Models: <code>gemini-4-live</code> and <code>gemini-4-live-translate</code> over the Live API WebSocket (<code>v1beta</code>). Audio in: 16 kHz PCM, out: 24 kHz PCM. Latency here is client-side and includes your network, so it will differ from Google's published 0.39 s figure. Code and notes: see the repo README.</p>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const WS_BASE = new URLSearchParams(location.search).get("endpoint") ||
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+const MODELS = {interp: "gemini-4-live-translate", chat: "gemini-4-live"};
+let mode = "interp", ws = null, ready = false, micOn = false;
+let actx = null, micStream = null, micNode = null, srcNode = null;
+let playHead = 0, playing = new Set();
+let lat = {pending: null, speechStart: 0, lastVoice: 0, inSpeech: false, got: false, hist: []};
+let curIn = null, curOut = null;
+
+// --- key handling: sessionStorage by default, localStorage only if the box is ticked
+const saved = sessionStorage.getItem("g4k") || localStorage.getItem("g4k") || "";
+if (saved) { $("key").value = saved; if (localStorage.getItem("g4k")) $("remember").checked = true; }
+function persistKey() {
+  const k = $("key").value.trim();
+  sessionStorage.setItem("g4k", k);
+  if ($("remember").checked) localStorage.setItem("g4k", k); else localStorage.removeItem("g4k");
+}
+
+function setStatus(t, cls) { const s = $("status"); s.textContent = t; s.className = "pill" + (cls ? " " + cls : ""); }
+function showErr(t) { $("err").textContent = t || ""; }
+
+function setMode(m) {
+  if (micOn) stopAll();
+  mode = m;
+  $("tab-interp").setAttribute("aria-selected", m === "interp");
+  $("tab-chat").setAttribute("aria-selected", m === "chat");
+  $("opts-interp").classList.toggle("hide", m !== "interp");
+  $("opts-chat").classList.toggle("hide", m !== "chat");
+  $("textbox").classList.toggle("hide", m !== "chat");
+  $("h-left").textContent = m === "interp" ? "You said (auto-detected)" : "You";
+  $("h-right").textContent = m === "interp" ? "Translation" : "Gemini";
+  $("latlabel").textContent = m === "interp"
+    ? "first translated audio after you start speaking"
+    : "time to first audio after you stop speaking or send text";
+  clearPanes();
+}
+$("tab-interp").onclick = () => setMode("interp");
+$("tab-chat").onclick = () => setMode("chat");
+
+function clearPanes() {
+  $("left").innerHTML = '<div class="empty">Waiting for your voice.</div>';
+  $("right").innerHTML = '<div class="empty">The reply shows up here while it speaks.</div>';
+  curIn = curOut = null; $("latnum").textContent = "\u2013"; $("lathist").textContent = ""; lat.hist = [];
+}
+function addLine(side, cls, text) {
+  const box = $(side); const e = box.querySelector(".empty"); if (e) e.remove();
+  const d = document.createElement("div"); d.className = "line " + cls; d.textContent = text;
+  box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
+}
+function appendTo(side, cls, ref, text) {
+  if (!ref) ref = addLine(side, cls + " live", "");
+  ref.textContent += text; $(side).scrollTop = $(side).scrollHeight; return ref;
+}
+
+// --- audio helpers
+function b64FromBuf(buf) {
+  const b = new Uint8Array(buf); let s = ""; const CH = 0x8000;
+  for (let i = 0; i < b.length; i += CH) s += String.fromCharCode.apply(null, b.subarray(i, i + CH));
+  return btoa(s);
+}
+function floatToPcm16(f) { const o = new Int16Array(f.length); for (let i = 0; i < f.length; i++) { const v = Math.max(-1, Math.min(1, f[i])); o[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return o; }
+function downsample(f, inRate, outRate) {
+  if (inRate === outRate) return f;
+  const ratio = inRate / outRate, n = Math.floor(f.length / ratio), o = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const s = i * ratio, a = Math.floor(s), b = Math.min(a + 1, f.length - 1), t = s - a; o[i] = f[a] * (1 - t) + f[b] * t; }
+  return o;
+}
+function playPcm24(b64) {
+  const bin = atob(b64), n = bin.length >> 1, buf = actx.createBuffer(1, n, 24000), ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v & 0x8000) v -= 0x10000; ch[i] = v / 32768; }
+  const s = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination);
+  const t = Math.max(actx.currentTime + 0.02, playHead); s.start(t); playHead = t + buf.duration;
+  playing.add(s); s.onended = () => playing.delete(s);
+}
+function stopPlayback() { playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing.clear(); playHead = 0; }
+
+// --- latency bookkeeping (client side, includes network)
+function markAwaiting(t0) { lat.pending = t0; lat.got = false; }
+function onFirstAudio() {
+  if (lat.pending == null || lat.got) return;
+  lat.got = true;
+  const s = (performance.now() - lat.pending) / 1000;
+  lat.hist.push(s); lat.pending = null;
+  $("latnum").textContent = s.toFixed(2);
+  const h = lat.hist.slice(-5).map(x => x.toFixed(2)).join(" \u00b7 ");
+  const med = [...lat.hist].sort((a, b) => a - b)[Math.floor(lat.hist.length / 2)];
+  $("lathist").textContent = "last " + Math.min(5, lat.hist.length) + ": " + h + " s  |  median " + med.toFixed(2) + " s";
+}
+
+// --- websocket
+function buildSetup() {
+  const common = {inputAudioTranscription: {}, outputAudioTranscription: {}};
+  if (mode === "interp") {
+    return {setup: Object.assign({model: "models/" + MODELS.interp, generationConfig: {
+      responseModalities: ["AUDIO"],
+      translationConfig: {targetLanguageCode: $("target").value, echoTargetLanguage: false}
+    }}, common)};
+  }
+  return {setup: Object.assign({model: "models/" + MODELS.chat, generationConfig: {
+    responseModalities: ["AUDIO"],
+    speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: $("voice").value}}}
+  }, systemInstruction: {parts: [{text: $("sys").value || "You are a helpful assistant."}]}}, common)};
+}
+
+function openSocket() {
+  return new Promise((resolve, reject) => {
+    const key = $("key").value.trim();
+    if (!key && !new URLSearchParams(location.search).get("endpoint")) return reject(new Error("Paste a Gemini API key first."));
+    persistKey();
+    const url = WS_BASE + (WS_BASE.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key);
+    ws = new WebSocket(url); ready = false;
+    let settled = false;
+    ws.onopen = () => { setStatus("connecting\u2026"); ws.send(JSON.stringify(buildSetup())); };
+    ws.onmessage = async ev => {
+      let txt = ev.data; if (txt instanceof Blob) txt = await txt.text();
+      let m; try { m = JSON.parse(txt); } catch (e) { return; }
+      if (m.setupComplete !== undefined && !ready) { ready = true; settled = true; setStatus("live", "ok"); resolve(); return; }
+      handle(m);
+    };
+    ws.onerror = () => { if (!settled) { settled = true; reject(new Error("WebSocket error. Check the key and your connection.")); } };
+    ws.onclose = ev => {
+      ready = false;
+      if (!settled) { settled = true; reject(new Error(ev.reason || ("Closed before setup (code " + ev.code + "). The key may be invalid or the model unavailable for it."))); }
+      else if (micOn) { showErr(ev.reason ? "Session closed: " + ev.reason : "Session closed (code " + ev.code + ")."); stopAll(true); }
+    };
+  });
+}
+
+function handle(m) {
+  const sc = m.serverContent; if (!sc) return;
+  if (sc.interrupted) { stopPlayback(); }
+  if (sc.inputTranscription && sc.inputTranscription.text) curIn = appendTo("left", "me", curIn, sc.inputTranscription.text);
+  if (sc.outputTranscription && sc.outputTranscription.text) curOut = appendTo("right", "ai", curOut, sc.outputTranscription.text);
+  const parts = sc.modelTurn && sc.modelTurn.parts || [];
+  for (const p of parts) if (p.inlineData && p.inlineData.data) { onFirstAudio(); playPcm24(p.inlineData.data); }
+  if (sc.turnComplete || sc.generationComplete) { if (curIn) curIn.classList.remove("live"); if (curOut) curOut.classList.remove("live"); curIn = curOut = null; }
+}
+
+// --- mic
+const WORKLET = "class P extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor('p',P)";
+async function startMic() {
+  micStream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+  srcNode = actx.createMediaStreamSource(micStream);
+  const url = URL.createObjectURL(new Blob([WORKLET], {type: "application/javascript"}));
+  await actx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+  micNode = new AudioWorkletNode(actx, "p");
+  let acc = new Float32Array(0);
+  micNode.port.onmessage = e => {
+    if (!ready || ws.readyState !== 1) return;
+    const f = downsample(e.data, actx.sampleRate, 16000);
+    const t = new Float32Array(acc.length + f.length); t.set(acc); t.set(f, acc.length); acc = t;
+    while (acc.length >= 1600) {            // 100 ms at 16 kHz, as the docs recommend
+      const chunk = acc.slice(0, 1600); acc = acc.slice(1600);
+      trackVoice(chunk);
+      ws.send(JSON.stringify({realtimeInput: {audio: {data: b64FromBuf(floatToPcm16(chunk).buffer), mimeType: "audio/pcm;rate=16000"}}}));
+    }
+  };
+  srcNode.connect(micNode); // worklet outputs nothing, so no mic monitoring
+}
+// tiny energy gate, only used for the latency timer
+function trackVoice(c) {
+  let s = 0; for (let i = 0; i < c.length; i++) s += c[i] * c[i];
+  const rms = Math.sqrt(s / c.length), now = performance.now(), voiced = rms > 0.015;
+  if (voiced) {
+    if (!lat.inSpeech) { lat.inSpeech = true; if (mode === "interp") markAwaiting(now); }
+    lat.lastVoice = now;
+  } else if (lat.inSpeech && now - lat.lastVoice > 700) {
+    lat.inSpeech = false; if (mode === "chat") markAwaiting(lat.lastVoice);
+  }
+}
+
+async function startAll() {
+  showErr("");
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    await actx.resume();
+    await openSocket();
+    await startMic();
+    micOn = true; $("mic").classList.add("on"); $("send").disabled = mode !== "chat";
+    setStatus(mode === "interp" ? "interpreting\u2026 speak" : "listening\u2026 speak", "ok");
+  } catch (e) {
+    showErr(e.message || String(e)); setStatus("error", "err"); cleanup();
+  }
+}
+function cleanup() {
+  try { micNode && micNode.disconnect(); srcNode && srcNode.disconnect(); } catch (e) {}
+  micStream && micStream.getTracks().forEach(t => t.stop());
+  micNode = srcNode = micStream = null;
+  if (ws) { try { ws.close(); } catch (e) {} } ws = null; ready = false;
+  stopPlayback(); micOn = false;
+  $("mic").classList.remove("on"); $("send").disabled = true;
+}
+function stopAll(keepErr) { cleanup(); setStatus("idle"); if (!keepErr) showErr(""); }
+$("mic").onclick = () => micOn ? stopAll() : startAll();
+
+// text turn (chat mode): realtimeInput.text, per the Live API WebSocket guide
+$("send").onclick = () => {
+  const t = $("txt").value.trim(); if (!t || !ready) return;
+  addLine("left", "me", t); $("txt").value = ""; markAwaiting(performance.now());
+  ws.send(JSON.stringify({realtimeInput: {text: t}}));
+};
+$("txt").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("send").click(); } });
+
+setMode("interp");
+
+// test hook (used by the headless smoke test only)
+window.__g4 = {get ready() { return ready; }, get hist() { return lat.hist; }, setMode, startAll, stopAll};
+</script>
+</body>
+</html>

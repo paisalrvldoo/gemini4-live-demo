@@ -1,0 +1,28 @@
+{
+  "label": "mock-protocol-check",
+  "when": "2026-12-03T13:50:01.174Z",
+  "endpoint": "custom",
+  "tests": {
+    "chat_text": {
+      "setupMs": 25,
+      "firstAudioMs": 368,
+      "audioBytes": 57600,
+      "inputText": "Say hello in one short sentence.",
+      "outputText": "Hello there! (mock)",
+      "closed": {
+        "code": 1005,
+        "reason": ""
+      },
+      "error": null
+    },
+    "translate_audio": {
+      "setupMs": 4,
+      "firstAudioMs": 1514,
+      "audioBytes": 57600,
+      "inputText": "selamat pagi, apa kabar? (mock)",
+      "outputText": "Good morning, how are you today? (mock)",
+      "closed": null,
+      "error": null
+    }
+  }
+}

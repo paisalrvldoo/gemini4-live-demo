@@ -1,0 +1,43 @@
+{
+  "label": "live-gemini-4",
+  "when": "2026-12-03T13:51:43.177Z",
+  "endpoint": "google",
+  "tests": {
+    "chat_text": {
+      "setupMs": 230,
+      "firstAudioMs": 858,
+      "audioBytes": 117122,
+      "inputText": "",
+      "outputText": "Hello, it's wonderful to meet you today!",
+      "closed": {
+        "code": 1000,
+        "reason": ""
+      },
+      "error": null
+    },
+    "tts_indonesian_source": {
+      "setupMs": 405,
+      "firstAudioMs": 3767,
+      "audioBytes": 254402,
+      "inputText": "",
+      "outputText": "Selamat pagi, hari ini saya mau belajar membuat aplikasi suara dengan Gemini.",
+      "closed": {
+        "code": 1000,
+        "reason": ""
+      },
+      "error": null
+    },
+    "translate_audio": {
+      "setupMs": 150,
+      "firstAudioMs": 1579,
+      "audioBytes": 540000,
+      "inputText": "Selamat pagi. Hari ini saya mau belajar membuat aplikasi suara dengan Gemini.",
+      "outputText": "Good morning. Today I want to learn how to make a voice application with Gemini.",
+      "closed": {
+        "code": 1000,
+        "reason": ""
+      },
+      "error": null
+    }
+  }
+}

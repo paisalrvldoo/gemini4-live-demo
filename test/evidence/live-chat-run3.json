@@ -1,0 +1,16 @@
+{
+  "label": "live-chat-run3",
+  "when": "2026-12-03T13:52:17.947Z",
+  "endpoint": "google",
+  "tests": {
+    "chat_text": {
+      "setupMs": 219,
+      "firstAudioMs": 788,
+      "audioBytes": 122882,
+      "inputText": "",
+      "outputText": "Hello, it is wonderful to meet you today!",
+      "closed": null,
+      "error": null
+    }
+  }
+}

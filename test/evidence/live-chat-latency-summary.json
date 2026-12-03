@@ -1,0 +1,30 @@
+{
+  "runs": 6,
+  "first_audio_ms": [
+    610,
+    871,
+    788,
+    849,
+    1475,
+    776
+  ],
+  "min": 610,
+  "median": 818.5,
+  "max": 1475,
+  "setup_ms": [
+    422,
+    221,
+    219,
+    214,
+    231,
+    223
+  ],
+  "replies": [
+    "Hello, it is wonderful to meet you today.",
+    "Hello, it is wonderful to meet you today.",
+    "Hello, it is wonderful to meet you today!",
+    "Hello, it is wonderful to meet you today.",
+    "Hello, it is wonderful to meet you today.",
+    "Hello, it is wonderful to connect with you today!"
+  ]
+}

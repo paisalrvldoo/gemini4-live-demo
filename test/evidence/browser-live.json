@@ -1,0 +1,17 @@
+{
+  "interpreter": {
+    "first_audio_s": [
+      1.5335
+    ],
+    "you": "Hari ini saya mau belajar membuat aplikasi suara dengan Gemini.",
+    "translation": "Today I want to learn how to create a voice app with Gemini."
+  },
+  "chat": {
+    "first_audio_s": [
+      1.3615
+    ],
+    "you": "Halo! Kasih satu fakta menarik tentang Jakarta, singkat saja.Selamat pagi. Hari ini saya mau belajar membuat aplikasi suara dengan Gemini.",
+    "reply": "Semangat! Itu proyek yang keren banget. Semoga proses belajarnya menyenangkan dan berhasil ya!"
+  },
+  "pageErrors": []
+}
