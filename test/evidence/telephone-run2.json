@@ -1,0 +1,40 @@
+{
+  "sentence": "The early bird catches the worm, but the second mouse gets the cheese.",
+  "codes": [
+    "ja",
+    "ar",
+    "fi",
+    "sw",
+    "ko",
+    "en"
+  ],
+  "outs": [
+    "早起きは三文の得だが、 2番目のネズミはチーズを手に入れる。",
+    "الاستيقاظ مبكرًا فيه ثلاث فوائد، لكن الفأر الثاني يحصل على الجبن.",
+    "Herääminen aikaisin sisältää kolme etua, mutta toinen hiiri saa juuston.",
+    "Kupalilia mapema kunajumuisha faida tatu, lakini panya wa pili anapata jibini.",
+    "고팔리는 리크는 쿠나유미샤를 파이다 타토라고 불렀습니다. 하지만 두 번째 쥐는 치즈를 얻습니다.",
+    "Copali Leek is Kuna Yumi Shar's Paida Tato. However, the second mouse gets the cheese."
+  ],
+  "ins": [
+    "The early bird catches the worm, but the second mouse gets the cheese.",
+    "早起き は 3 つ 目 の得 だ が2 番 目 のネズミ は チーズを 手 に 入れる 。",
+    "الاستيقاظ مبكرا فيه ثلاث فوائد لكن الفار الثاني يحصل على الجبن.",
+    "Haraminen aikaisin sisältää kolme etua, mutta toinen hiiri saa juston.",
+    "Gopali Lik Kunayumisha Faida Tato. Lakini Panya wa pili anapata jibini.",
+    "코팔리는 리크는 쿠나유미 샤를 파이다 타토라고 불렀습니다. 하지만 두 번째 쥐는 치즈를 얻습니다."
+  ],
+  "firstAudioS": [
+    3.1599000000059605,
+    5.94290000000596,
+    9.33860000000894,
+    12.207,
+    15.20370000000298,
+    18.29829999999702
+  ],
+  "totalS": 34.50079999999702,
+  "speakerOk": true,
+  "done": true,
+  "pageErrors": [],
+  "wallS": 37.503
+}

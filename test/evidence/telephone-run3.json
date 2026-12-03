@@ -1,0 +1,40 @@
+{
+  "sentence": "The early bird catches the worm, but the second mouse gets the cheese.",
+  "codes": [
+    "ja",
+    "ar",
+    "fi",
+    "sw",
+    "ko",
+    "en"
+  ],
+  "outs": [
+    "早起きは三文の徳だが、 2番目のネズミはチーズにありつける。",
+    "هاوكي لديه ثلاث فضائل، لكن الفأر الثاني سيحصل على الجبن.",
+    "Kuinka hänellä on kolme vaihtoehtoa, mutta toinen köyhä saa juuston.",
+    "Sawa, Hanella ana chaguo tatu. Lakini maskini mmoja atapata jibini.",
+    "뭐든 내가 차고 문신을 하든 하지만 불쌍한 모야는 내 이마에 머물 거야",
+    "Even though I left my car here, and even though I'm drunk, I feel like the pitiful look will remain on my forehead."
+  ],
+  "ins": [
+    "The early bird catches the worm, but the second mouse gets the cheese.",
+    "ハオキ は 3本 の 徳だ が 2番 目 の ネズミは チーズ にありつける 。",
+    "How كي لديه ثلاث فدائل لكن الفقر الثاني سيحصل على الجبن.",
+    "Okay, Hanella on kolme vaihtoehtoa. Mutta toinen köyhä saa juston.",
+    "سواء هنلا انا تشاغوا تاتو لكن مسكيني مويا هتبات جبيني",
+    "Bỏ đây xe cộ, muôn xỉn 하든 하지만 불쌍한 모양은 내 이마에 머물 거야."
+  ],
+  "firstAudioS": [
+    2.966199999988079,
+    6.20479999999702,
+    8.809899999991059,
+    12.21659999999404,
+    14.958399999991059,
+    17.94969999998808
+  ],
+  "totalS": 35.50069999998808,
+  "speakerOk": true,
+  "done": true,
+  "pageErrors": [],
+  "wallS": 38.453
+}

@@ -9,6 +9,12 @@ Bring your own free key from <https://aistudio.google.com/apikey>. The key goes 
 
 Note: on the free tier, Google says your input and output may be used to improve its products. Don't say private things.
 
+## Experiment: telephone game (`docs/telephone/`)
+
+A sentence is read aloud by `gemini-4-live`, then passes through a chain of `gemini-4-live-translate` sessions that all run at the same time. Each hop hears only the previous hop's audio (24 kHz out, resampled to 16 kHz, fed in 100 ms chunks at real-time speed). Default chain: ja, ar, fi, sw, ko, en. Live: <https://paisalrvldoo.github.io/gemini4-live-demo/telephone/>
+
+Real runs are in `test/evidence/telephone-run*.json` with recorded audio per hop, plus `assets/telephone-run3.png/.mp4/.gif`. `test/evidence/telephone-run4.json` is a run that hit the free-tier quota right after three back-to-back runs. Translators also stream near-silent frames while idle, so the page only counts frames with real energy as speech.
+
 ## Run it
 
 ```bash

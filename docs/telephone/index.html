@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telephone game with Gemini 4 Live Translate</title>
+<meta name="description" content="One sentence goes through a chain of live speech-to-speech translators, each one hearing only the previous one's audio. See what comes out the other end.">
+<style>
+  :root{--bg:#0b0d12;--card:#141823;--line:#242b3a;--text:#e9edf5;--mut:#8b95a8;--acc:#7aa2ff;--acc2:#5eead4;--bad:#ff6b6b;--ok:#4ade80;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1740 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--mut);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
+  input,select,textarea,button{font:inherit;color:var(--text)}
+  input[type=password],input[type=text],select,textarea{width:100%;background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  textarea{resize:vertical}
+  a{color:var(--acc)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1;min-width:180px}
+  button.go{background:var(--acc);border:0;color:#0b1020;font-weight:700;border-radius:12px;padding:11px 20px;cursor:pointer}
+  button.go:disabled{opacity:.5;cursor:wait}
+  button.sec{background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mut)}
+  .chip:hover{color:var(--text);border-color:var(--acc)}
+  .note{font-size:12.5px;color:var(--mut);margin-top:10px}
+  #chain{margin-top:18px}
+  .node{position:relative;margin:0 0 0 14px;padding:0 0 14px 22px;border-left:2px solid var(--line)}
+  .node:last-child{border-left-color:transparent}
+  .node::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+  .node.live::before{background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.18)}
+  .node.done::before{background:var(--ok)}
+  .node.src::before{background:var(--acc)}
+  .node.fin::before{background:var(--acc2)}
+  .nh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:4px}
+  .lang{font-weight:700;color:var(--text);background:#0e121b;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+  .txt{background:#0e121b;border-radius:10px;padding:9px 12px;white-space:pre-wrap;word-break:break-word;min-height:20px}
+  .fin .txt{border:1px solid var(--acc2);font-size:17px}
+  .src .txt{border:1px solid var(--acc);font-size:17px}
+  .nh button{padding:2px 9px;font-size:12px}
+  .stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+  .stat div{background:#0e121b;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+  .stat b{display:block;font-size:22px;color:var(--acc2);letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--mut)}
+  #err{color:var(--bad);font-size:13px;margin-top:10px}
+  .hide{display:none!important}
+  code{background:#0e121b;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 8px"><a href="../">&larr; Gemini 4 Live demos</a></p>
+  <h1>Telephone game, but every player is a live AI translator</h1>
+  <p class="sub">A sentence is spoken aloud, then passes through a chain of <code>gemini-4-live-translate</code> sessions running at the same time. Each one hears only the previous one's <em>audio</em>. Watch what comes out the end.</p>
+
+  <div class="card">
+    <label for="key">Gemini API key (free tier works) &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">get one in AI Studio</a></label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="stays in your browser, goes only to Google">
+    <div style="margin-top:12px">
+      <label for="sentence">Sentence to start with</label>
+      <textarea id="sentence" rows="2">The early bird catches the worm, but the second mouse gets the cheese.</textarea>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div style="flex:2"><label for="langs">Chain of languages (codes, in order)</label><input id="langs" type="text" value="ja,ar,fi,sw,ko,en"></div>
+      <div style="flex:0 0 auto"><button class="sec" id="shuffle">Shuffle chain</button></div>
+      <div style="flex:0 0 auto"><button class="go" id="go">Play</button></div>
+    </div>
+    <div class="note">Each run opens one session per hop, all live at once. On the free tier, replaying back-to-back can hit the quota, so wait a minute if it complains. Free-tier input and output may be used by Google to improve its products, so don't type anything private.</div>
+    <div id="err"></div>
+  </div>
+
+  <div class="stat hide" id="stat">
+    <div><b id="s-first">&ndash;</b><span>s until the last hop starts talking</span></div>
+    <div><b id="s-hops">&ndash;</b><span>live hops</span></div>
+    <div><b id="s-total">&ndash;</b><span>s total</span></div>
+  </div>
+  <div id="chain"></div>
+  <p class="note">Models: <code>gemini-4-live</code> reads the sentence aloud, <code>gemini-4-live-translate</code> does every hop (<code>v1beta</code> Live API over WebSocket). Output audio is 24 kHz PCM, resampled to 16 kHz and fed to the next hop in 100 ms chunks at real-time speed. Everything runs in your browser.</p>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const WS_BASE = new URLSearchParams(location.search).get("endpoint") ||
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+const LANGS = {af:"Afrikaans",ar:"Arabic",bn:"Bengali",bg:"Bulgarian",ca:"Catalan",cs:"Czech",da:"Danish",nl:"Dutch",en:"English",et:"Estonian",fil:"Filipino",fi:"Finnish",fr:"French",de:"German",el:"Greek",gu:"Gujarati",ha:"Hausa",he:"Hebrew",hi:"Hindi",hu:"Hungarian",is:"Icelandic",id:"Indonesian",it:"Italian",ja:"Japanese",jv:"Javanese",kn:"Kannada",kk:"Kazakh",km:"Khmer",ko:"Korean",lv:"Latvian",lt:"Lithuanian",ms:"Malay",ml:"Malayalam",mr:"Marathi",ne:"Nepali",fa:"Persian",pl:"Polish","pt-BR":"Portuguese (BR)",pa:"Punjabi",ro:"Romanian",ru:"Russian",sr:"Serbian",si:"Sinhala",sk:"Slovak",es:"Spanish",su:"Sundanese",sw:"Swahili",sv:"Swedish",ta:"Tamil",te:"Telugu",th:"Thai",tr:"Turkish",uk:"Ukrainian",ur:"Urdu",vi:"Vietnamese",zu:"Zulu","zh-Hans":"Chinese"};
+const PRESETS = [
+  "The early bird catches the worm, but the second mouse gets the cheese.",
+  "Don't count your chickens before they hatch, and never trust a quiet cat.",
+  "Jangan menilai buku dari sampulnya, tapi kopi di warung ini memang enak banget.",
+  "Once in a blue moon my grandmother's soup tastes like the ocean."
+];
+PRESETS.forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t.length > 46 ? t.slice(0, 44) + "\u2026" : t; b.onclick = () => $("sentence").value = t; $("chips").appendChild(b); });
+$("key").value = sessionStorage.getItem("g4k") || localStorage.getItem("g4k") || "";
+$("shuffle").onclick = () => {
+  const pool = Object.keys(LANGS).filter(c => c !== "en"); const pick = [];
+  while (pick.length < 5) { const c = pool[Math.floor(Math.random() * pool.length)]; if (!pick.includes(c)) pick.push(c); }
+  $("langs").value = pick.concat("en").join(",");
+};
+
+// ---------- audio helpers
+let actx = null, playHead = 0;
+function pcmB64ToInt16(b64) { const bin = atob(b64), n = bin.length >> 1, o = new Int16Array(n); for (let i = 0; i < n; i++) o[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16; return o; }
+function int16ToB64(a) { const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+function resample24to16(a) { const n = Math.floor(a.length * 2 / 3), o = new Int16Array(n); for (let i = 0; i < n; i++) { const s = i * 1.5, i0 = Math.floor(s), i1 = Math.min(i0 + 1, a.length - 1), t = s - i0; o[i] = a[i0] * (1 - t) + a[i1] * t; } return o; }
+function playInt16(a, when) {
+  const buf = actx.createBuffer(1, a.length, 24000), ch = buf.getChannelData(0); for (let i = 0; i < a.length; i++) ch[i] = a[i] / 32768;
+  const s = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination);
+  const t = when != null ? when : Math.max(actx.currentTime + 0.02, playHead); s.start(t); playHead = t + buf.duration; return s;
+}
+function wavUrl(chunks) {
+  let n = 0; chunks.forEach(c => n += c.length); const pcm = new Int16Array(n); let o = 0; chunks.forEach(c => { pcm.set(c, o); o += c.length; });
+  const h = new DataView(new ArrayBuffer(44)), w = (p, s) => [...s].forEach((c, i) => h.setUint8(p + i, c.charCodeAt(0)));
+  w(0, "RIFF"); h.setUint32(4, 36 + pcm.byteLength, true); w(8, "WAVEfmt "); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true);
+  h.setUint32(24, 24000, true); h.setUint32(28, 48000, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true); w(36, "data"); h.setUint32(40, pcm.byteLength, true);
+  return URL.createObjectURL(new Blob([h, pcm], {type: "audio/wav"}));
+}
+
+// ---------- one live session (source speaker or translator hop)
+class Session {
+  constructor(setup, key) { this.setup = setup; this.key = key; this.chunks = []; this.inText = ""; this.outText = ""; this.firstAudioAt = null; this.lastAudioAt = 0; this.turnDone = false; this.onAudio = null; this.onText = null; this.closedInfo = null; }
+  open() {
+    return new Promise((res, rej) => {
+      const ws = this.ws = new WebSocket(WS_BASE + "?key=" + encodeURIComponent(this.key)); let ok = false;
+      ws.onopen = () => ws.send(JSON.stringify(this.setup));
+      ws.onmessage = async ev => {
+        let t = ev.data; if (t instanceof Blob) t = await t.text(); let m; try { m = JSON.parse(t); } catch (e) { return; }
+        if (m.setupComplete !== undefined) { ok = true; res(); return; }
+        const sc = m.serverContent; if (!sc) return;
+        if (sc.inputTranscription && sc.inputTranscription.text) { this.inText += sc.inputTranscription.text; this.onText && this.onText(); }
+        if (sc.outputTranscription && sc.outputTranscription.text) { this.outText += sc.outputTranscription.text; this.onText && this.onText(); }
+        for (const p of (sc.modelTurn && sc.modelTurn.parts || [])) if (p.inlineData && p.inlineData.data) {
+          const a = pcmB64ToInt16(p.inlineData.data); this.chunks.push(a);
+          // translators also stream near-silent frames while idle, so only count frames with real energy as speech
+          let e = 0; for (let i = 0; i < a.length; i++) e += a[i] * a[i]; const voiced = Math.sqrt(e / a.length) / 32768 > 0.01;
+          const now = performance.now(); if (voiced) { if (this.firstAudioAt == null) this.firstAudioAt = now; this.lastAudioAt = now; }
+          this.onAudio && this.onAudio(a);
+        }
+        if (sc.turnComplete) { this.turnDone = true; this.onText && this.onText(); }
+      };
+      ws.onerror = () => { if (!ok) rej(new Error("WebSocket error")); };
+      ws.onclose = e => { this.closedInfo = {code: e.code, reason: e.reason}; if (!ok) rej(new Error(e.reason || "closed before setup (code " + e.code + ")")); };
+    });
+  }
+  sendAudio16(a) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({realtimeInput: {audio: {data: int16ToB64(a), mimeType: "audio/pcm;rate=16000"}}})); }
+  close() { try { this.ws.close(); } catch (e) {} }
+}
+
+// ---------- chain run
+let running = false;
+function addNode(cls, head, withPlay) {
+  const n = document.createElement("div"); n.className = "node " + cls;
+  n.innerHTML = '<div class="nh"></div><div class="txt"></div>';
+  const nh = n.firstChild; nh.innerHTML = head; $("chain").appendChild(n);
+  return {el: n, txt: n.querySelector(".txt"), nh};
+}
+function setErr(t) { $("err").textContent = t || ""; }
+
+async function run() {
+  if (running) return; setErr("");
+  const key = $("key").value.trim(); const sentence = $("sentence").value.trim();
+  const codes = $("langs").value.split(",").map(s => s.trim()).filter(Boolean);
+  if (!key && !new URLSearchParams(location.search).get("endpoint")) return setErr("Paste a Gemini API key first.");
+  if (!sentence) return setErr("Type a sentence.");
+  const bad = codes.filter(c => !LANGS[c]); if (!codes.length || bad.length) return setErr("Unsupported language code: " + (bad.join(", ") || "(empty)"));
+  if (codes.length > 10) return setErr("Max 10 hops.");
+  sessionStorage.setItem("g4k", key);
+  running = true; $("go").disabled = true; $("go").textContent = "Running\u2026"; $("chain").innerHTML = ""; $("stat").classList.add("hide");
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)(); await actx.resume(); playHead = 0;
+
+  const srcNode = addNode("src live", '<span class="lang">Original</span><span>spoken by gemini-4-live</span>');
+  srcNode.txt.textContent = sentence;
+  const speaker = new Session({setup: {model: "models/gemini-4-live", generationConfig: {responseModalities: ["AUDIO"]},
+    systemInstruction: {parts: [{text: "You are a text-to-speech engine. Read the user's text aloud exactly as written, in its own language, with natural expression. Say nothing else, no greeting, no comments."}]}}}, key);
+  const hops = codes.map(c => new Session({setup: {model: "models/gemini-4-live-translate",
+    generationConfig: {responseModalities: ["AUDIO"], translationConfig: {targetLanguageCode: c, echoTargetLanguage: false}},
+    inputAudioTranscription: {}, outputAudioTranscription: {}}}, key));
+  const nodes = codes.map((c, i) => addNode((i === codes.length - 1 ? "fin " : "") + "live", '<span class="lang">' + c + '</span><span>' + LANGS[c] + ' &middot; hop ' + (i + 1) + '</span><span class="t"></span>'));
+  nodes.forEach((n, i) => { n.txt.textContent = "connecting\u2026"; });
+
+  try {
+    await Promise.all([speaker.open(), ...hops.map(h => h.open())]);
+  } catch (e) { setErr(/quota/i.test(e.message) ? "Free-tier quota hit (each run opens one session per hop). Wait a minute, or use fewer hops." : "Could not open all sessions: " + e.message); [speaker, ...hops].forEach(s => s.close()); running = false; $("go").disabled = false; $("go").textContent = "Play"; return; }
+  nodes.forEach(n => n.txt.textContent = "listening\u2026");
+
+  // wiring: speaker -> hop0 -> hop1 ...; every hop gets a steady 100 ms stream (real audio, or silence when idle)
+  const queues = hops.map(() => []); // arrays of Int16 @16k
+  const pending = hops.map(() => new Int16Array(0));
+  const feed = (i, a24) => { queues[i].push(resample24to16(a24)); };
+  speaker.onAudio = a => feed(0, a);
+  hops.forEach((h, i) => { if (i + 1 < hops.length) h.onAudio = a => feed(i + 1, a); });
+  hops[hops.length - 1].onAudio = a => { playInt16(a); };
+  hops.forEach((h, i) => { h.onText = () => { nodes[i].txt.textContent = h.outText || "listening\u2026"; }; });
+  const tick = setInterval(() => {
+    hops.forEach((h, i) => {
+      let buf = pending[i];
+      while (buf.length < 1600 && queues[i].length) { const q = queues[i].shift(), m = new Int16Array(buf.length + q.length); m.set(buf); m.set(q, buf.length); buf = m; }
+      if (buf.length >= 1600) { h.sendAudio16(buf.subarray(0, 1600)); pending[i] = buf.slice(1600); }
+      else { h.sendAudio16(new Int16Array(1600)); pending[i] = buf; }  // silence keeps the stream continuous
+    });
+  }, 100);
+
+  const t0 = performance.now(); speaker.ws.send(JSON.stringify({realtimeInput: {text: sentence}}));
+  let finished = false;
+  const finish = () => {
+    if (finished) return; finished = true; clearInterval(tick); clearInterval(watch);
+    const total = (performance.now() - t0) / 1000;
+    const last = hops[hops.length - 1];
+    $("stat").classList.remove("hide"); $("s-hops").textContent = hops.length; $("s-total").textContent = total.toFixed(1);
+    $("s-first").textContent = last.firstAudioAt ? ((last.firstAudioAt - t0) / 1000).toFixed(1) : "n/a";
+    srcNode.el.className = "node src"; nodes.forEach((n, i) => { n.el.className = "node " + (i === nodes.length - 1 ? "fin" : "done"); });
+    const addPlay = (n, sess, label) => { if (!sess.chunks.length) return; const b = document.createElement("button"); b.className = "sec"; b.textContent = "\u25B6 " + label; b.onclick = () => { playHead = 0; sess.chunks.forEach(c => playInt16(c)); }; n.nh.appendChild(b); };
+    addPlay(srcNode, speaker, "play"); nodes.forEach((n, i) => { addPlay(n, hops[i], "play"); const t = n.nh.querySelector(".t"); if (t && hops[i].firstAudioAt) t.textContent = "first audio at " + ((hops[i].firstAudioAt - t0) / 1000).toFixed(1) + " s"; if (!hops[i].outText) n.txt.textContent = "(no speech came out of this hop)"; });
+    [speaker, ...hops].forEach(s => s.close());
+    window.__tel = {sentence, codes, outs: hops.map(h => h.outText), ins: hops.map(h => h.inText), firstAudioS: hops.map(h => h.firstAudioAt ? (h.firstAudioAt - t0) / 1000 : null), totalS: total, speakerOk: speaker.chunks.length > 0, done: true};
+    window.__pcm = {speaker: speaker.chunks, hops: hops.map(h => h.chunks)};
+    running = false; $("go").disabled = false; $("go").textContent = "Play again";
+  };
+  const watch = setInterval(() => {
+    const now = performance.now(), anyLast = Math.max(speaker.lastAudioAt, ...hops.map(h => h.lastAudioAt));
+    const quiet = anyLast && now - anyLast > 5000 && speaker.turnDone;
+    if (quiet || now - t0 > 70000) finish();
+    [speaker, ...hops].forEach(s => { if (s.closedInfo && s.closedInfo.code !== 1000 && !finished && s.closedInfo.reason) { setErr("A session closed: " + s.closedInfo.reason); finish(); } });
+  }, 500);
+}
+$("go").onclick = run;
+</script>
+</body>
+</html>
