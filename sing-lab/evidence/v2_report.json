@@ -1,0 +1,342 @@
+{
+ "id": {
+  "take": "vs-id-Alnilam",
+  "key_tonic_pc": 0,
+  "pitch": {
+   "key_tonic_pc": 0,
+   "before": {
+    "scale_dev_cents_mean": 26.7,
+    "semitone_dev_cents_mean": 22.2
+   },
+   "after": {
+    "scale_dev_cents_mean": 9.2,
+    "semitone_dev_cents_mean": 7.7
+   }
+  },
+  "chords": [
+   "vi",
+   "I",
+   "I",
+   "ii",
+   "I",
+   "V",
+   "ii",
+   "I",
+   "I",
+   "IV",
+   "vi",
+   "vi",
+   "vi",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 69.7,
+   "tuned": 78.8
+  },
+  "melody_on_scale_pct": {
+   "raw": 86.6,
+   "tuned": 96.8
+  },
+  "hnr_db": {
+   "raw": 24.2,
+   "tuned": 23.6
+  },
+  "jitter_pct": {
+   "raw": 0.58,
+   "tuned": 0.64
+  }
+ },
+ "ja": {
+  "take": "v2-ja-Sadaltager",
+  "key_tonic_pc": 10,
+  "pitch": {
+   "key_tonic_pc": 10,
+   "before": {
+    "scale_dev_cents_mean": 36.0,
+    "semitone_dev_cents_mean": 23.8
+   },
+   "after": {
+    "scale_dev_cents_mean": 9.1,
+    "semitone_dev_cents_mean": 7.6
+   }
+  },
+  "chords": [
+   "ii",
+   "V",
+   "I",
+   "I",
+   "I",
+   "I",
+   "IV",
+   "IV",
+   "V",
+   "V",
+   "V",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 54.3,
+   "tuned": 68.1
+  },
+  "melody_on_scale_pct": {
+   "raw": 73.6,
+   "tuned": 96.9
+  },
+  "hnr_db": {
+   "raw": 20.0,
+   "tuned": 19.3
+  },
+  "jitter_pct": {
+   "raw": 0.53,
+   "tuned": 0.6
+  }
+ },
+ "ko": {
+  "take": "v2-ko-Sadaltager",
+  "key_tonic_pc": 5,
+  "pitch": {
+   "key_tonic_pc": 5,
+   "before": {
+    "scale_dev_cents_mean": 35.1,
+    "semitone_dev_cents_mean": 19.2
+   },
+   "after": {
+    "scale_dev_cents_mean": 9.6,
+    "semitone_dev_cents_mean": 7.9
+   }
+  },
+  "chords": [
+   "V",
+   "V",
+   "I",
+   "I",
+   "vi",
+   "ii",
+   "I",
+   "V",
+   "I",
+   "I",
+   "vi",
+   "IV",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 55.7,
+   "tuned": 77.4
+  },
+  "melody_on_scale_pct": {
+   "raw": 70.9,
+   "tuned": 96.5
+  },
+  "hnr_db": {
+   "raw": 20.5,
+   "tuned": 19.0
+  },
+  "jitter_pct": {
+   "raw": 0.6,
+   "tuned": 0.69
+  }
+ },
+ "br": {
+  "take": "v2-br-Alnilam",
+  "key_tonic_pc": 6,
+  "pitch": {
+   "key_tonic_pc": 6,
+   "before": {
+    "scale_dev_cents_mean": 30.6,
+    "semitone_dev_cents_mean": 23.3
+   },
+   "after": {
+    "scale_dev_cents_mean": 10.6,
+    "semitone_dev_cents_mean": 8.0
+   }
+  },
+  "chords": [
+   "V",
+   "ii",
+   "V",
+   "vi",
+   "V",
+   "V",
+   "V",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 61.8,
+   "tuned": 68.8
+  },
+  "melody_on_scale_pct": {
+   "raw": 84.1,
+   "tuned": 94.4
+  },
+  "hnr_db": {
+   "raw": 23.6,
+   "tuned": 23.5
+  },
+  "jitter_pct": {
+   "raw": 0.66,
+   "tuned": 0.68
+  }
+ },
+ "fr": {
+  "take": "v2-fr-Alnilam",
+  "key_tonic_pc": 0,
+  "pitch": {
+   "key_tonic_pc": 0,
+   "before": {
+    "scale_dev_cents_mean": 37.6,
+    "semitone_dev_cents_mean": 23.7
+   },
+   "after": {
+    "scale_dev_cents_mean": 11.9,
+    "semitone_dev_cents_mean": 9.5
+   }
+  },
+  "chords": [
+   "I",
+   "I",
+   "I",
+   "V",
+   "V",
+   "V",
+   "ii",
+   "V",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 57.5,
+   "tuned": 77.4
+  },
+  "melody_on_scale_pct": {
+   "raw": 71.9,
+   "tuned": 94.6
+  },
+  "hnr_db": {
+   "raw": 21.3,
+   "tuned": 21.2
+  },
+  "jitter_pct": {
+   "raw": 1.06,
+   "tuned": 0.85
+  }
+ },
+ "in": {
+  "take": "v2-in-Kore",
+  "key_tonic_pc": 10,
+  "pitch": {
+   "key_tonic_pc": 10,
+   "before": {
+    "scale_dev_cents_mean": 27.8,
+    "semitone_dev_cents_mean": 19.9
+   },
+   "after": {
+    "scale_dev_cents_mean": 11.6,
+    "semitone_dev_cents_mean": 8.9
+   }
+  },
+  "chords": [
+   "V",
+   "I",
+   "V",
+   "I",
+   "V",
+   "I",
+   "V",
+   "V",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 65.7,
+   "tuned": 71.8
+  },
+  "melody_on_scale_pct": {
+   "raw": 83.9,
+   "tuned": 94.3
+  },
+  "hnr_db": {
+   "raw": 21.7,
+   "tuned": 19.5
+  },
+  "jitter_pct": {
+   "raw": 0.54,
+   "tuned": 0.87
+  }
+ },
+ "mx": {
+  "take": "v2-mx-Kore",
+  "key_tonic_pc": 3,
+  "pitch": {
+   "key_tonic_pc": 3,
+   "before": {
+    "scale_dev_cents_mean": 32.2,
+    "semitone_dev_cents_mean": 26.1
+   },
+   "after": {
+    "scale_dev_cents_mean": 10.6,
+    "semitone_dev_cents_mean": 9.4
+   }
+  },
+  "chords": [
+   "I",
+   "IV",
+   "iii",
+   "I",
+   "I",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 60.0,
+   "tuned": 66.0
+  },
+  "melody_on_scale_pct": {
+   "raw": 85.8,
+   "tuned": 97.5
+  },
+  "hnr_db": {
+   "raw": 19.0,
+   "tuned": 18.5
+  },
+  "jitter_pct": {
+   "raw": 0.67,
+   "tuned": 0.7
+  }
+ },
+ "ng": {
+  "take": "ng-Vindemiatrix",
+  "key_tonic_pc": 8,
+  "pitch": {
+   "key_tonic_pc": 8,
+   "before": {
+    "scale_dev_cents_mean": 34.4,
+    "semitone_dev_cents_mean": 23.7
+   },
+   "after": {
+    "scale_dev_cents_mean": 11.8,
+    "semitone_dev_cents_mean": 9.4
+   }
+  },
+  "chords": [
+   "vi",
+   "vi",
+   "V",
+   "iii",
+   "I"
+  ],
+  "melody_on_chord_tone_pct": {
+   "raw": 48.5,
+   "tuned": 64.3
+  },
+  "melody_on_scale_pct": {
+   "raw": 77.5,
+   "tuned": 95.4
+  },
+  "hnr_db": {
+   "raw": 19.0,
+   "tuned": 18.8
+  },
+  "jitter_pct": {
+   "raw": 0.67,
+   "tuned": 0.79
+  }
+ }
+}

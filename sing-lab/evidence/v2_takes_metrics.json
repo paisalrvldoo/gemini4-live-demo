@@ -1,0 +1,232 @@
+{
+ "v2-br-Alnilam": {
+  "dur": 14.6,
+  "hnr_db": 23.6,
+  "jitter_pct": 0.66,
+  "shimmer_pct": 4.2,
+  "voiced_pct": 89.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 30.6,
+  "range_st": 8.4
+ },
+ "v2-br-Kore": {
+  "dur": 9.0,
+  "hnr_db": 21.3,
+  "jitter_pct": 0.69,
+  "shimmer_pct": 4.0,
+  "voiced_pct": 77.0,
+  "stable_pct": 96.0,
+  "scale_dev_cents": 39.5,
+  "range_st": 10.3
+ },
+ "v2-br-Sadaltager": {
+  "dur": 16.2,
+  "hnr_db": 18.4,
+  "jitter_pct": 0.75,
+  "shimmer_pct": 4.9,
+  "voiced_pct": 44.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 33.7,
+  "range_st": 11.5
+ },
+ "v2-fr-Alnilam": {
+  "dur": 17.0,
+  "hnr_db": 21.3,
+  "jitter_pct": 1.06,
+  "shimmer_pct": 5.2,
+  "voiced_pct": 78.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 37.6,
+  "range_st": 11.2
+ },
+ "v2-fr-Kore": {
+  "dur": 7.7,
+  "hnr_db": 17.6,
+  "jitter_pct": 1.19,
+  "shimmer_pct": 5.7,
+  "voiced_pct": 56.0,
+  "stable_pct": 92.0,
+  "scale_dev_cents": 40.4,
+  "range_st": 3.7
+ },
+ "v2-fr-Sadaltager": {
+  "dur": 11.4,
+  "hnr_db": 15.7,
+  "jitter_pct": 1.1,
+  "shimmer_pct": 5.9,
+  "voiced_pct": 64.0,
+  "stable_pct": 95.0,
+  "scale_dev_cents": 40.9,
+  "range_st": 8.7
+ },
+ "v2-id-Kore": {
+  "dur": 19.4,
+  "hnr_db": 18.2,
+  "jitter_pct": 0.58,
+  "shimmer_pct": 5.9,
+  "voiced_pct": 79.0,
+  "stable_pct": 96.0,
+  "scale_dev_cents": 34.2,
+  "range_st": 25.7
+ },
+ "v2-id-Sadaltager": {
+  "dur": 24.0,
+  "hnr_db": 19.6,
+  "jitter_pct": 0.6,
+  "shimmer_pct": 3.9,
+  "voiced_pct": 85.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 38.0,
+  "range_st": 11.4
+ },
+ "v2-in-Alnilam": {
+  "dur": 16.5,
+  "hnr_db": 19.5,
+  "jitter_pct": 1.0,
+  "shimmer_pct": 4.4,
+  "voiced_pct": 82.0,
+  "stable_pct": 95.0,
+  "scale_dev_cents": 40.0,
+  "range_st": 16.1
+ },
+ "v2-in-Kore": {
+  "dur": 16.7,
+  "hnr_db": 21.7,
+  "jitter_pct": 0.54,
+  "shimmer_pct": 3.8,
+  "voiced_pct": 81.0,
+  "stable_pct": 96.0,
+  "scale_dev_cents": 27.8,
+  "range_st": 11.1
+ },
+ "v2-in-Sadaltager": {
+  "dur": 34.0,
+  "hnr_db": 20.8,
+  "jitter_pct": 0.53,
+  "shimmer_pct": 3.9,
+  "voiced_pct": 81.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 34.8,
+  "range_st": 10.6
+ },
+ "v2-ja-Alnilam": {
+  "dur": 5.3,
+  "hnr_db": 7.8,
+  "jitter_pct": 2.94,
+  "shimmer_pct": 8.9,
+  "voiced_pct": 46.0,
+  "stable_pct": 70.0,
+  "scale_dev_cents": 44.7,
+  "range_st": 12.8
+ },
+ "v2-ja-Kore": {
+  "dur": 11.1,
+  "hnr_db": 18.4,
+  "jitter_pct": 0.75,
+  "shimmer_pct": 4.4,
+  "voiced_pct": 71.0,
+  "stable_pct": 92.0,
+  "scale_dev_cents": 36.2,
+  "range_st": 11.4
+ },
+ "v2-ja-Sadaltager": {
+  "dur": 23.8,
+  "hnr_db": 20.0,
+  "jitter_pct": 0.53,
+  "shimmer_pct": 4.2,
+  "voiced_pct": 88.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 36.0,
+  "range_st": 12.9
+ },
+ "v2-ko-Alnilam": {
+  "dur": 40.3,
+  "hnr_db": 20.6,
+  "jitter_pct": 0.77,
+  "shimmer_pct": 3.8,
+  "voiced_pct": 73.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 37.0,
+  "range_st": 7.3
+ },
+ "v2-ko-Kore": {
+  "dur": 7.0,
+  "hnr_db": 12.6,
+  "jitter_pct": 1.71,
+  "shimmer_pct": 6.2,
+  "voiced_pct": 47.0,
+  "stable_pct": 83.0,
+  "scale_dev_cents": 34.2,
+  "range_st": 6.3
+ },
+ "v2-ko-Sadaltager": {
+  "dur": 25.1,
+  "hnr_db": 20.5,
+  "jitter_pct": 0.6,
+  "shimmer_pct": 4.0,
+  "voiced_pct": 73.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 35.1,
+  "range_st": 11.7
+ },
+ "v2-mx-Alnilam": {
+  "dur": 16.3,
+  "hnr_db": 19.7,
+  "jitter_pct": 1.31,
+  "shimmer_pct": 4.7,
+  "voiced_pct": 62.0,
+  "stable_pct": 94.0,
+  "scale_dev_cents": 43.5,
+  "range_st": 14.7
+ },
+ "v2-mx-Kore": {
+  "dur": 11.3,
+  "hnr_db": 19.0,
+  "jitter_pct": 0.67,
+  "shimmer_pct": 4.1,
+  "voiced_pct": 81.0,
+  "stable_pct": 96.0,
+  "scale_dev_cents": 32.2,
+  "range_st": 7.1
+ },
+ "v2-mx-Sadaltager": {
+  "dur": 45.0,
+  "hnr_db": 20.4,
+  "jitter_pct": 0.78,
+  "shimmer_pct": 8.2,
+  "voiced_pct": 93.0,
+  "stable_pct": 95.0,
+  "scale_dev_cents": 22.0,
+  "range_st": 16.0
+ },
+ "v2-ng-Alnilam": {
+  "dur": 44.4,
+  "hnr_db": 17.7,
+  "jitter_pct": 1.46,
+  "shimmer_pct": 5.0,
+  "voiced_pct": 12.0,
+  "stable_pct": 91.0,
+  "scale_dev_cents": 41.1,
+  "range_st": 13.2
+ },
+ "v2-ng-Kore": {
+  "dur": 8.4,
+  "hnr_db": 16.9,
+  "jitter_pct": 0.79,
+  "shimmer_pct": 5.4,
+  "voiced_pct": 69.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 38.9,
+  "range_st": 20.4
+ },
+ "v2-ng-Sadaltager": {
+  "dur": 7.4,
+  "hnr_db": 16.4,
+  "jitter_pct": 1.14,
+  "shimmer_pct": 5.2,
+  "voiced_pct": 70.0,
+  "stable_pct": 94.0,
+  "scale_dev_cents": 38.5,
+  "range_st": 5.9
+ }
+}

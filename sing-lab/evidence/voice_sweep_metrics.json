@@ -1,0 +1,293 @@
+{
+ "vs-id-Achernar": {
+  "dur": 29.7,
+  "hnr_db": 21.1,
+  "jitter_pct": 0.46,
+  "shimmer_pct": 3.5,
+  "voiced_pct": 79.0,
+  "stable_pct": 100.0,
+  "scale_dev_cents": 24.9,
+  "range_st": 4.8
+ },
+ "vs-id-Achird": {
+  "dur": 26.0,
+  "hnr_db": 18.4,
+  "jitter_pct": 1.08,
+  "shimmer_pct": 4.7,
+  "voiced_pct": 79.0,
+  "stable_pct": 95.0,
+  "scale_dev_cents": 40.7,
+  "range_st": 13.6
+ },
+ "vs-id-Algenib": {
+  "dur": 31.8,
+  "hnr_db": 15.7,
+  "jitter_pct": 1.34,
+  "shimmer_pct": 5.2,
+  "voiced_pct": 70.0,
+  "stable_pct": 90.0,
+  "scale_dev_cents": 38.2,
+  "range_st": 25.2
+ },
+ "vs-id-Algieba": {
+  "dur": 25.1,
+  "hnr_db": 21.5,
+  "jitter_pct": 0.47,
+  "shimmer_pct": 3.6,
+  "voiced_pct": 31.0,
+  "stable_pct": 100.0,
+  "scale_dev_cents": 29.9,
+  "range_st": 4.0
+ },
+ "vs-id-Alnilam": {
+  "dur": 27.7,
+  "hnr_db": 24.2,
+  "jitter_pct": 0.58,
+  "shimmer_pct": 3.4,
+  "voiced_pct": 77.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 26.7,
+  "range_st": 8.6
+ },
+ "vs-id-Aoede": {
+  "dur": 27.6,
+  "hnr_db": 27.8,
+  "jitter_pct": 0.32,
+  "shimmer_pct": 2.8,
+  "voiced_pct": 6.0,
+  "stable_pct": 100.0,
+  "scale_dev_cents": 23.8,
+  "range_st": 2.7
+ },
+ "vs-id-Autonoe": {
+  "dur": 4.0,
+  "hnr_db": 22.4,
+  "jitter_pct": 0.48,
+  "shimmer_pct": 3.0,
+  "voiced_pct": 76.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 26.4,
+  "range_st": 13.1
+ },
+ "vs-id-Callirrhoe": {
+  "dur": 21.3,
+  "hnr_db": 20.3,
+  "jitter_pct": 0.85,
+  "shimmer_pct": 6.2,
+  "voiced_pct": 67.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 38.3,
+  "range_st": 18.8
+ },
+ "vs-id-Charon": {
+  "dur": 18.3,
+  "hnr_db": 22.0,
+  "jitter_pct": 0.63,
+  "shimmer_pct": 3.7,
+  "voiced_pct": 81.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 35.9,
+  "range_st": 12.4
+ },
+ "vs-id-Despina": {
+  "dur": 33.0,
+  "hnr_db": 21.9,
+  "jitter_pct": 0.86,
+  "shimmer_pct": 4.7,
+  "voiced_pct": 56.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 38.0,
+  "range_st": 7.2
+ },
+ "vs-id-Enceladus": {
+  "dur": 22.2,
+  "hnr_db": 18.2,
+  "jitter_pct": 0.68,
+  "shimmer_pct": 5.1,
+  "voiced_pct": 85.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 34.8,
+  "range_st": 15.5
+ },
+ "vs-id-Erinome": {
+  "dur": 35.0,
+  "hnr_db": 18.0,
+  "jitter_pct": 0.91,
+  "shimmer_pct": 5.0,
+  "voiced_pct": 64.0,
+  "stable_pct": 91.0,
+  "scale_dev_cents": 37.9,
+  "range_st": 17.9
+ },
+ "vs-id-Fenrir": {
+  "dur": 34.5,
+  "hnr_db": 22.9,
+  "jitter_pct": 0.63,
+  "shimmer_pct": 4.2,
+  "voiced_pct": 84.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 36.2,
+  "range_st": 8.7
+ },
+ "vs-id-Gacrux": {
+  "dur": 33.0,
+  "hnr_db": 20.4,
+  "jitter_pct": 0.48,
+  "shimmer_pct": 5.9,
+  "voiced_pct": 93.0,
+  "stable_pct": 99.0,
+  "scale_dev_cents": 26.0,
+  "range_st": 23.7
+ },
+ "vs-id-Iapetus": null,
+ "vs-id-Kore": {
+  "dur": 25.9,
+  "hnr_db": 21.3,
+  "jitter_pct": 0.42,
+  "shimmer_pct": 4.3,
+  "voiced_pct": 85.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 36.2,
+  "range_st": 13.7
+ },
+ "vs-id-Laomedeia": {
+  "dur": 41.4,
+  "hnr_db": 22.1,
+  "jitter_pct": 0.75,
+  "shimmer_pct": 4.7,
+  "voiced_pct": 68.0,
+  "stable_pct": 99.0,
+  "scale_dev_cents": 35.5,
+  "range_st": 14.1
+ },
+ "vs-id-Leda": {
+  "dur": 44.9,
+  "hnr_db": 19.7,
+  "jitter_pct": 0.82,
+  "shimmer_pct": 5.4,
+  "voiced_pct": 54.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 37.6,
+  "range_st": 19.4
+ },
+ "vs-id-Orus": {
+  "dur": 45.4,
+  "hnr_db": 6.0,
+  "jitter_pct": 3.91,
+  "shimmer_pct": 16.4,
+  "voiced_pct": 48.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 31.5,
+  "range_st": 39.8
+ },
+ "vs-id-Puck": {
+  "dur": 31.0,
+  "hnr_db": 19.3,
+  "jitter_pct": 0.4,
+  "shimmer_pct": 4.3,
+  "voiced_pct": 88.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 29.1,
+  "range_st": 8.9
+ },
+ "vs-id-Pulcherrima": {
+  "dur": 45.0,
+  "hnr_db": 22.4,
+  "jitter_pct": 0.4,
+  "shimmer_pct": 3.0,
+  "voiced_pct": 21.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 32.4,
+  "range_st": 12.0
+ },
+ "vs-id-Rasalgethi": {
+  "dur": 18.5,
+  "hnr_db": 19.2,
+  "jitter_pct": 0.64,
+  "shimmer_pct": 4.8,
+  "voiced_pct": 78.0,
+  "stable_pct": 96.0,
+  "scale_dev_cents": 29.8,
+  "range_st": 3.7
+ },
+ "vs-id-Sadachbia": {
+  "dur": 44.8,
+  "hnr_db": 13.6,
+  "jitter_pct": 6.16,
+  "shimmer_pct": 15.9,
+  "voiced_pct": 60.0,
+  "stable_pct": 94.0,
+  "scale_dev_cents": 35.7,
+  "range_st": 40.3
+ },
+ "vs-id-Sadaltager": {
+  "dur": 25.2,
+  "hnr_db": 22.2,
+  "jitter_pct": 0.51,
+  "shimmer_pct": 3.6,
+  "voiced_pct": 83.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 30.0,
+  "range_st": 11.4
+ },
+ "vs-id-Schedar": {
+  "dur": 15.1,
+  "hnr_db": 13.1,
+  "jitter_pct": 0.68,
+  "shimmer_pct": 4.8,
+  "voiced_pct": 83.0,
+  "stable_pct": 96.0,
+  "scale_dev_cents": 42.3,
+  "range_st": 12.4
+ },
+ "vs-id-Sulafat": {
+  "dur": 29.0,
+  "hnr_db": 23.2,
+  "jitter_pct": 0.59,
+  "shimmer_pct": 4.2,
+  "voiced_pct": 77.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 33.9,
+  "range_st": 7.3
+ },
+ "vs-id-Umbriel": {
+  "dur": 23.2,
+  "hnr_db": 12.4,
+  "jitter_pct": 1.72,
+  "shimmer_pct": 7.5,
+  "voiced_pct": 66.0,
+  "stable_pct": 90.0,
+  "scale_dev_cents": 38.5,
+  "range_st": 16.3
+ },
+ "vs-id-Vindemiatrix": {
+  "dur": 18.1,
+  "hnr_db": 19.5,
+  "jitter_pct": 0.68,
+  "shimmer_pct": 4.2,
+  "voiced_pct": 87.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 34.5,
+  "range_st": 11.7
+ },
+ "vs-id-Zephyr": {
+  "dur": 32.4,
+  "hnr_db": 21.6,
+  "jitter_pct": 0.58,
+  "shimmer_pct": 4.3,
+  "voiced_pct": 64.0,
+  "stable_pct": 98.0,
+  "scale_dev_cents": 25.9,
+  "range_st": 16.9
+ },
+ "vs-id-Zubenelgenubi": {
+  "dur": 20.4,
+  "hnr_db": 21.1,
+  "jitter_pct": 0.72,
+  "shimmer_pct": 4.2,
+  "voiced_pct": 79.0,
+  "stable_pct": 97.0,
+  "scale_dev_cents": 29.9,
+  "range_st": 7.3
+ }
+}

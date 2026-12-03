@@ -1,0 +1,117 @@
+{
+ "v2-br-Alnilam": {
+  "every_word": [
+   "Ei",
+   "estrelinha",
+   "lá",
+   "no",
+   "céu,",
+   "brilha",
+   "pra",
+   "mim",
+   "até",
+   "o",
+   "amanhecer."
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ },
+ "v2-in-Kore": {
+  "every_word": [
+   "nanhe",
+   "tare",
+   "raat",
+   "ke",
+   "aasman",
+   "mein",
+   "bhor",
+   "hone",
+   "tak",
+   "mere",
+   "liye",
+   "jagmagana"
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ },
+ "v2-ja-Sadaltager": {
+  "every_word": [
+   "yuuzora",
+   "no",
+   "chisana",
+   "hoshi",
+   "yo",
+   "asa",
+   "ga",
+   "kuru",
+   "made",
+   "terashite",
+   "okure"
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ },
+ "v2-ko-Sadaltager": {
+  "every_word": [
+   "밤하늘",
+   "작은",
+   "별아",
+   "아침이",
+   "올",
+   "때까지",
+   "나를",
+   "비춰줘"
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ },
+ "vs-id-Alnilam": {
+  "every_word": [
+   "bintang",
+   "kecil",
+   "di",
+   "langit",
+   "malam",
+   "terang",
+   "ia",
+   "ku",
+   "hingga",
+   "fajar",
+   "datang"
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ },
+ "v2-fr-Alnilam": {
+  "every_word": [
+   "petite",
+   "étoile",
+   "dans",
+   "la",
+   "nuit",
+   "brille",
+   "pour",
+   "moi",
+   "jusqu'au",
+   "matin"
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ },
+ "v2-mx-Kore": {
+  "every_word": [
+   "estrellita",
+   "en",
+   "la",
+   "noche",
+   "brilla",
+   "para",
+   "mí",
+   "hasta",
+   "el",
+   "amanecer"
+  ],
+  "sung_or_spoken": "sung",
+  "non_lyric_speech": false
+ }
+}

@@ -8,3 +8,6 @@ sing-lab/node_modules
 sing-lab/polished/
 sing-lab/medley.wav
 sing-lab/video-src/
+__pycache__/
+sing-lab/v2/*.wav
+sing-lab/guide/

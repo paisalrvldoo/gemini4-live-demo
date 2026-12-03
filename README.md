@@ -30,6 +30,14 @@ What the testing showed (details in `sing-lab/`):
 
 Scripts: `sing-lab/live.mjs` (take generator), `metrics.py` (pitch plateau check), `judge.py`/`final_check.py` (AI listener), `make_video.mjs` (caption frames). Medley video: `assets/sing-medley.mp4`.
 
+### v2 (pitch-corrected + backing)
+
+- Swept all 30 prebuilt voices on the Indonesian lines, then took extra takes with the strongest (Alnilam, Sadaltager, Kore). Picks were made with proxy metrics (Praat HNR, jitter, pitch stability) plus an AI-listener lyrics check. Three voices (Gacrux, Zephyr, Puck) sang lines from an existing Indonesian children's song instead of mine, so those takes were dropped.
+- `sing-lab/tune.py` does gentle pitch correction to the detected major key (Praat PSOLA, vibrato kept). Average off-key distance dropped from about 27-38 cents to about 9-12 cents on all eight takes (`sing-lab/evidence/v2_report.json`, `docs/sing/v2.json`).
+- `sing-lab/backing.py` builds a self-made backing (pad, plucked arpeggio, bass) whose chords follow the tuned melody. Melody-on-chord-tone went from 48-70% (raw) to 64-79% (tuned).
+- Videos: `assets/sing-v2-short.mp4` (54 s, for X) and `assets/sing-v2-full.mp4` (2:39). v1 raw takes are still on the page behind the "v1: raw take" toggle.
+- Still AI: the in-tune part is partly my processing, and nobody has rated it by ear.
+
 ## Run it
 
 ```bash

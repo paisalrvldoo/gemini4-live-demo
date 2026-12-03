@@ -1,0 +1,11 @@
+{
+ "key_tonic_pc": 7,
+ "before": {
+  "scale_dev_cents_mean": 33.0,
+  "semitone_dev_cents_mean": 24.1
+ },
+ "after": {
+  "scale_dev_cents_mean": 11.0,
+  "semitone_dev_cents_mean": 9.0
+ }
+}

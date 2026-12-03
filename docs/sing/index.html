@@ -30,6 +30,8 @@
   button{font:inherit;color:var(--text)}
   .go{background:var(--acc);border:0;color:#0b1020;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
   .sec{background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+  .sec[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2)}
+  table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{color:var(--mut);font-weight:600}
   input[type=password],input[type=text],select,textarea{width:100%;background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;color:var(--text)}
   label{font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
   .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:170px}
@@ -48,6 +50,7 @@
   <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button class="go" id="medley">&#9654; Play the medley</button>
     <span class="note" style="margin:0" id="mstat">8 takes, about 2 minutes</span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="sec" id="v-v2" aria-pressed="true">v2: pitch-corrected + backing</button><button class="sec" id="v-raw" aria-pressed="false">v1: raw take</button></span>
   </div>
 
   <div class="grid" id="grid" style="margin-top:12px"></div>
@@ -59,18 +62,25 @@
       <li>Google's docs describe Gemini 4 Live as a conversational speech model. They don't promise singing. I tested it anyway.</li>
       <li>Asked to speak, the pitch glides like normal speech. Asked to sing, it steps between held notes (chart below). So yes, it makes a sung line, with a melody it invents on every take.</li>
       <li>It is not reliable. Some takes were spoken, some recited the prompt, some ran on for a minute, and Algieba did not sing at all in my one try. These are the best takes out of many.</li>
-      <li>Tuning is loose and the melody changes every run. It sounds like an AI voice singing, not a person. Treat it as a fun experiment, not a record.</li>
-      <li>Lyrics are my own short lines. The audio got light EQ, compression and reverb, nothing else. No real singer is imitated.</li>
+      <li>Raw tuning is loose and the melody changes every run. v2 fixes the tuning in post, so the in-tune part is partly my processing, not the model. It's still an AI voice.</li>
+      <li>Lyrics are my own short lines. v1 is the raw take with light EQ, compression and reverb. v2 adds pitch correction and a self-made backing (see below). No real singer is imitated or named.</li>
     </ul>
   </div>
   <div style="margin-top:12px"><img class="ev" src="pitch-evidence.png" alt="Pitch contour: speaking glides, singing steps between notes"></div>
+
+  <h2>v2: what changed</h2>
+  <div class="card" id="v2box">
+    <div class="note" style="margin:0 0 8px">v2 picks the best voice per country (from a sweep of all 30 prebuilt voices plus extra takes), gently pitch-corrects it to the nearest note of the detected key (Praat PSOLA, vibrato kept), and adds a self-made backing (soft pad, plucked arpeggio, bass) whose chords follow the tuned melody. Nothing here is a real singer.</div>
+    <table id="mt"><thead><tr><th>Country</th><th>Voice</th><th>Off-key, before</th><th>Off-key, after</th><th>Melody on chord tones</th></tr></thead><tbody></tbody></table>
+    <div class="note">"Off-key" = average distance from the nearest note of the detected major scale, in cents (100 cents = 1 semitone). Measured with Praat pitch tracking on the raw take and on the corrected take.</div>
+  </div>
 
   <h2>Make it sing your lyrics</h2>
   <div class="card">
     <label for="key">Gemini API key (free tier works) &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">get one in AI Studio</a></label>
     <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="stays in your browser, goes only to Google">
     <div class="row">
-      <div><label for="voice">Voice</label><select id="voice"><option>Aoede</option><option>Vindemiatrix</option><option>Leda</option><option>Charon</option></select></div>
+      <div><label for="voice">Voice</label><select id="voice"><option>Alnilam</option><option>Sadaltager</option><option>Kore</option><option>Aoede</option><option>Vindemiatrix</option></select></div>
       <div style="flex:2"><label for="style">Style</label><input id="style" type="text" value="warm, intimate Indonesian pop ballad, soft vibrato"></div>
     </div>
     <label for="lyr">Lyrics (keep it short, use your own words)</label>
@@ -95,15 +105,27 @@ const SONGS = [
  {id:"mx",flag:"\u{1F1F2}\u{1F1FD}",c:"Mexico",style:"Bolero",voice:"Vindemiatrix",l:["Estrellita en la noche,","brilla para mí hasta el amanecer."],g:"Little star in the night, shine for me until sunrise."},
  {id:"ng",flag:"\u{1F1F3}\u{1F1EC}",c:"Nigeria",style:"Afro-pop / highlife, Pidgin",voice:"Vindemiatrix",l:["Small star wey dey for night sky,","shine for me till morning come."],g:"Small star in the night sky, shine for me till morning comes."}
 ];
-const cards = {}, auds = {};
+const cards = {}, auds = {}; let VER = "v2", V2 = null;
+function srcFor(s) { return VER === "v2" && V2 && V2[s.id] ? "audio/v2/" + s.id + ".mp3" : "audio/" + s.id + ".mp3"; }
+function voiceFor(s) { return VER === "v2" && V2 && V2[s.id] ? V2[s.id].voice : s.voice; }
+function applyVer() {
+  $("v-v2").setAttribute("aria-pressed", VER === "v2"); $("v-raw").setAttribute("aria-pressed", VER !== "v2");
+  SONGS.forEach(s => { const a = auds[s.id]; a.pause(); a.src = srcFor(s); cards[s.id].querySelector("small").textContent = s.style + " \u00b7 voice " + voiceFor(s); });
+}
+fetch("v2.json").then(r => r.ok ? r.json() : null).then(j => { V2 = j; if (!j) { VER = "raw"; } applyVer();
+  if (j) { const tb = document.querySelector("#mt tbody"); SONGS.forEach(s => { const m = j[s.id]; if (!m) return; const tr = document.createElement("tr");
+    [s.flag + " " + s.c, m.voice, m.before_cents + " c", m.after_cents + " c", m.chord_raw + "% \u2192 " + m.chord_tuned + "%"].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.appendChild(td); }); tb.appendChild(tr); }); }
+}).catch(() => { VER = "raw"; applyVer(); });
 SONGS.forEach(s => {
   const d = document.createElement("div"); d.className = "card";
   d.innerHTML = '<div class="hd"><span class="flag"></span><div><b></b><small></small></div></div><div class="l1"></div><div class="l2"></div><div class="gloss"></div><audio controls preload="none"></audio>';
   d.querySelector(".flag").textContent = s.flag; d.querySelector("b").textContent = s.c; d.querySelector("small").textContent = s.style + " \u00b7 voice " + s.voice;
   d.querySelector(".l1").textContent = s.l[0]; d.querySelector(".l2").textContent = s.l[1]; d.querySelector(".gloss").textContent = s.g;
-  const a = d.querySelector("audio"); a.src = "audio/" + s.id + ".mp3"; auds[s.id] = a; cards[s.id] = d; $("grid").appendChild(d);
+  const a = d.querySelector("audio"); a.src = srcFor(s); auds[s.id] = a; cards[s.id] = d; $("grid").appendChild(d);
   a.onplay = () => { Object.values(auds).forEach(o => { if (o !== a) o.pause(); }); Object.values(cards).forEach(c => c.classList.remove("on")); d.classList.add("on"); };
 });
+$("v-v2").onclick = () => { if (!V2) return; VER = "v2"; applyVer(); };
+$("v-raw").onclick = () => { VER = "raw"; applyVer(); };
 let med = false;
 $("medley").onclick = () => {
   if (med) { med = false; Object.values(auds).forEach(a => a.pause()); $("medley").textContent = "\u25B6 Play the medley"; return; }

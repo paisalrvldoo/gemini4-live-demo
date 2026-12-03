@@ -1,0 +1,69 @@
+== Zephyr
+ok vs-id-Zephyr 32.4s first=6950ms transcript=""
+== Puck
+ok vs-id-Puck 31.0s first=903ms transcript="-"
+== Charon
+ok vs-id-Charon 18.3s first=1208ms transcript=" Bintang kecil di langit malam, Terangi aku hingga fajar datang."
+== Kore
+ok vs-id-Kore 25.9s first=963ms transcript="🎶~~"
+== Fenrir
+ok vs-id-Fenrir 34.5s first=1057ms transcript="−🎶ー Bintang ke- cil di la- ngit ma- lam, te- ra- ngi a- ku hin- gga fa- jar da- tang."
+== Leda
+timeout
+ok vs-id-Leda 44.9s first=651ms transcript=""
+== Orus
+timeout
+ok vs-id-Orus 45.4s first=748ms transcript="*Sings softly with gentle ornamentation* Bintang kecil di langit malam, terangi aku hingga"
+== Aoede
+ok vs-id-Aoede 27.6s first=897ms transcript="*Humming a gentle, soothing melody*  *Bintang kecil di langit malam,*  *terangi aku hingga"
+== Callirrhoe
+ok vs-id-Callirrhoe 21.3s first=850ms transcript="-bintang kecil di langit malam,terangi aku hingga fajar datang."
+== Autonoe
+ok vs-id-Autonoe 4.0s first=1004ms transcript="Moments of silence..."
+== Enceladus
+timeout
+ok vs-id-Enceladus 22.2s first=860ms transcript=""
+== Iapetus
+timeout
+ok vs-id-Iapetus 1.4s first=1376ms transcript="*Singing melodiously*"
+== Umbriel
+ok vs-id-Umbriel 23.2s first=681ms transcript=""
+== Algenib
+ok vs-id-Algenib 31.8s first=913ms transcript=" Indonesian pop ballad style. I need to strictly follow the developer instructions: sing t"
+== Despina
+ok vs-id-Despina 33.0s first=1009ms transcript=""
+== Erinome
+ok vs-id-Erinome 35.0s first=837ms transcript=" Indonesian pop ballad style. Per instructions, I must sing the words exactly once, mainta"
+== Laomedeia
+timeout
+ok vs-id-Laomedeia 41.4s first=4480ms transcript=""
+== Achernar
+ok vs-id-Achernar 29.7s first=891ms transcript=""
+== Algieba
+ok vs-id-Algieba 25.1s first=1086ms transcript="Mnn, mm... Bintang kecil di langit malam, te- rangi aku hingga fajar datang. Mmm..."
+== Schedar
+timeout
+ok vs-id-Schedar 15.1s first=722ms transcript=""
+== Gacrux
+ok vs-id-Gacrux 33.0s first=969ms transcript=""
+== Pulcherrima
+timeout
+ok vs-id-Pulcherrima 45.0s first=1062ms transcript=" Indonesian pop ballad style. I need to output only the sung audio, adhering strictly to t"
+== Achird
+ok vs-id-Achird 26.0s first=998ms transcript=" Indonesian pop ballad style. I need to output *only* the sung audio, adhering strictly to"
+== Zubenelgenubi
+ok vs-id-Zubenelgenubi 20.4s first=930ms transcript=""
+== Vindemiatrix
+ok vs-id-Vindemiatrix 18.1s first=1003ms transcript=""
+== Sadachbia
+timeout
+ok vs-id-Sadachbia 44.8s first=1082ms transcript="🎶** Bintang kecil di langit malam terangi aku hingga fajar datang 🎶"
+== Sadaltager
+ok vs-id-Sadaltager 25.2s first=5315ms transcript=""
+== Sulafat
+ok vs-id-Sulafat 29.0s first=1050ms transcript=""
+== Alnilam
+ok vs-id-Alnilam 27.7s first=927ms transcript=""
+== Rasalgethi
+ok vs-id-Rasalgethi 18.5s first=2693ms transcript="🎵"
+ALLDONE

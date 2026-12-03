@@ -1,0 +1,50 @@
+== ja Alnilam
+ok v2-ja-Alnilam 5.3s first=705ms transcript=""
+== ja Kore
+ok v2-ja-Kore 11.1s first=708ms transcript=" の 小さ な星 よ、 朝 がくるま で 照ら しておく れ。"
+== ja Sadaltager
+ok v2-ja-Sadaltager 23.8s first=1217ms transcript=""
+== ko Alnilam
+ok v2-ko-Alnilam 40.3s first=794ms transcript="🎵"
+== ko Kore
+ok v2-ko-Kore 7.0s first=6636ms transcript=""
+== ko Sadaltager
+ok v2-ko-Sadaltager 25.1s first=982ms transcript=""
+== br Alnilam
+ok v2-br-Alnilam 14.6s first=856ms transcript=" in a céu, brilha pra mim até o amanhecer."
+== br Kore
+ok v2-br-Kore 9.0s first=736ms transcript=" nova style now."
+== br Sadaltager
+ok v2-br-Sadaltager 16.2s first=1198ms transcript=" nova style. I must sing only the words provided, once, with a clear melody and held notes"
+== fr Alnilam
+ok v2-fr-Alnilam 17.0s first=1013ms transcript="-  Petite étoile dans la nuit, brille pour moi jusqu'au matin.-"
+== fr Kore
+ok v2-fr-Kore 7.7s first=768ms transcript=""
+== fr Sadaltager
+ok v2-fr-Sadaltager 11.4s first=957ms transcript=""
+== in Alnilam
+ok v2-in-Alnilam 16.5s first=691ms transcript=" रात के आसमान में, भोर होने तक मेरे लिए जगमगा
+== in Kore
+ok v2-in-Kore 16.7s first=831ms transcript=""
+== in Sadaltager
+timeout
+ok v2-in-Sadaltager 34.0s first=1038ms transcript="🎵 Hmm mm mmm... नन्हे तारे रात के आसमान में, भोर हो�
+== mx Alnilam
+ok v2-mx-Alnilam 16.3s first=1217ms transcript="Mmm, mm, mmm, mm... Estrellita en la noche, brilla para mí hasta el amanecer."
+== mx Kore
+ok v2-mx-Kore 11.3s first=911ms transcript=" con sentimiento. "
+== mx Sadaltager
+timeout
+ok v2-mx-Sadaltager 45.0s first=878ms transcript="*Sings softly in a slow, heartfelt bolero style, with slight vibrato and sustained notes:*"
+== ng Alnilam
+timeout
+ok v2-ng-Alnilam 44.4s first=1374ms transcript="Mmm, mmm, mmh, mmm."
+== ng Kore
+ok v2-ng-Kore 8.4s first=1026ms transcript=" pop and highlife groove."
+== ng Sadaltager
+ok v2-ng-Sadaltager 7.4s first=1130ms transcript=""
+== id Kore
+ok v2-id-Kore 19.4s first=1141ms transcript=" malamm, terangii akkkuu hinggga faajar datang."
+== id Sadaltager
+ok v2-id-Sadaltager 24.0s first=985ms transcript="🎵"
+ALLDONE

@@ -1,0 +1,74 @@
+{
+ "id": {
+  "voice": "Alnilam",
+  "before_cents": 26.7,
+  "after_cents": 9.2,
+  "chord_raw": 69.7,
+  "chord_tuned": 78.8,
+  "hnr_raw": 24.2,
+  "hnr_tuned": 23.6
+ },
+ "ja": {
+  "voice": "Sadaltager",
+  "before_cents": 36.0,
+  "after_cents": 9.1,
+  "chord_raw": 54.3,
+  "chord_tuned": 68.1,
+  "hnr_raw": 20.0,
+  "hnr_tuned": 19.3
+ },
+ "ko": {
+  "voice": "Sadaltager",
+  "before_cents": 35.1,
+  "after_cents": 9.6,
+  "chord_raw": 55.7,
+  "chord_tuned": 77.4,
+  "hnr_raw": 20.5,
+  "hnr_tuned": 19.0
+ },
+ "br": {
+  "voice": "Alnilam",
+  "before_cents": 30.6,
+  "after_cents": 10.6,
+  "chord_raw": 61.8,
+  "chord_tuned": 68.8,
+  "hnr_raw": 23.6,
+  "hnr_tuned": 23.5
+ },
+ "fr": {
+  "voice": "Alnilam",
+  "before_cents": 37.6,
+  "after_cents": 11.9,
+  "chord_raw": 57.5,
+  "chord_tuned": 77.4,
+  "hnr_raw": 21.3,
+  "hnr_tuned": 21.2
+ },
+ "in": {
+  "voice": "Kore",
+  "before_cents": 27.8,
+  "after_cents": 11.6,
+  "chord_raw": 65.7,
+  "chord_tuned": 71.8,
+  "hnr_raw": 21.7,
+  "hnr_tuned": 19.5
+ },
+ "mx": {
+  "voice": "Kore",
+  "before_cents": 32.2,
+  "after_cents": 10.6,
+  "chord_raw": 60.0,
+  "chord_tuned": 66.0,
+  "hnr_raw": 19.0,
+  "hnr_tuned": 18.5
+ },
+ "ng": {
+  "voice": "Vindemiatrix",
+  "before_cents": 34.4,
+  "after_cents": 11.8,
+  "chord_raw": 48.5,
+  "chord_tuned": 64.3,
+  "hnr_raw": 19.0,
+  "hnr_tuned": 18.8
+ }
+}
